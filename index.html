@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mercado Livre | Ofertas do dia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Proxima Nova,-apple-system,Roboto,Arial,sans-serif;background:#ebebeb;color:#333;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.hdr{background:#ffe600;padding:8px 12px;position:sticky;top:0;z-index:40}
+.hdr-row{display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto}
+.hdr-row .burger{font-size:22px;line-height:1;padding:2px 4px;flex:0 0 auto}
+.hdr-row .logo img{height:30px;flex:0 0 auto}
+form.busca{flex:1;display:flex;min-width:0}
+form.busca input{flex:1;min-width:0;padding:9px 12px;border:0;border-radius:4px 0 0 4px;font-size:13px;outline:0}
+form.busca button{background:#fff;border:0;border-left:1px solid #eee;padding:0 12px;border-radius:0 4px 4px 0;cursor:pointer;font-size:14px}
+.hdr-row .cart{position:relative;font-size:19px;padding:2px 4px;flex:0 0 auto}
+.hdr-row .cart .badge{position:absolute;top:-3px;right:-4px;background:#3483fa;color:#fff;font-size:9px;font-weight:700;border-radius:9px;padding:1px 4px;display:none}
+.nav{background:#fff;padding:9px 12px;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0;display:flex;gap:16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a:first-child{color:#3483fa;font-weight:600}
+
+.carrossel{max-width:1100px;margin:12px auto 0;padding:0 12px;position:relative;overflow:hidden;border-radius:8px}
+.trilha{display:flex;transition:transform .45s ease}
+.slide{min-width:100%;padding:24px 18px;color:#fff;border-radius:8px}
+.slide h1{font-size:19px;margin-bottom:6px;line-height:1.2}
+.slide p{font-size:13px;opacity:.93}
+.s1{background:linear-gradient(90deg,#131673,#3483fa)}
+.s2{background:linear-gradient(90deg,#ffe600,#ffd000);color:#2d3277}
+.s3{background:linear-gradient(90deg,#ff5a00,#ff8a3d)}
+.dots{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
+.dots i.on{background:#fff;width:16px;border-radius:3px}
+
+.faixa-frete{max-width:1100px;margin:10px auto 0;padding:0 12px}
+.faixa-frete div{background:#e8f7ec;border:1px solid #c9ebd3;color:#0b7a3b;font-size:12px;font-weight:600;padding:9px 12px;border-radius:6px}
+
+.atalhos{max-width:1100px;margin:12px auto 0;padding:0 12px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.atalhos::-webkit-scrollbar{display:none}
+.atalho{flex:0 0 auto;width:64px;text-align:center;font-size:10.5px;color:#333;line-height:1.2}
+.atalho .ic{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;margin:0 auto 5px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+.cards-topo{max-width:1100px;margin:12px auto 0;padding:0 12px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.cards-topo::-webkit-scrollbar{display:none}
+.ct{flex:0 0 auto;width:230px;background:#fff;border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-height:96px}
+.ct strong{font-size:13px;line-height:1.25;display:block}
+.ct small{font-size:11px;color:#777;display:block;margin-top:3px}
+.ct .bt2{display:inline-block;margin-top:9px;background:#3483fa;color:#fff;font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:4px;align-self:flex-start}
+
+.grid{max-width:1100px;margin:12px auto;padding:0 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:#fff;border-radius:8px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;padding:10px}
+.tag{position:absolute;top:8px;left:8px;background:#ff5a00;color:#fff;font-size:11px;font-weight:700;padding:4px 7px;border-radius:4px;z-index:2}
+.restam{position:absolute;top:8px;right:8px;background:#131673;color:#fff;font-size:10px;font-weight:700;padding:4px 6px;border-radius:4px;z-index:2}
+.corpo{padding:10px;display:flex;flex-direction:column;flex:1}
+.nome{font-size:13px;color:#333;line-height:1.35;height:52px;overflow:hidden;margin-bottom:8px}
+.velho{font-size:12px;color:#999;text-decoration:line-through}
+.preco{font-size:21px;font-weight:600;color:#000;line-height:1.1}
+.pix{font-size:12px;color:#00a650;font-weight:600;margin-top:2px}
+.parc{font-size:12px;color:#333;margin-top:4px}
+.frete{font-size:12px;color:#00a650;font-weight:700;margin-top:8px}
+.timer{display:flex;align-items:center;gap:5px;font-size:11px;color:#d13b0a;font-weight:700;margin-top:7px}
+.timer b{font-variant-numeric:tabular-nums}
+.vendo{font-size:10.5px;color:#888;margin-top:3px}
+.bt{display:block;text-align:center;background:#3483fa;color:#fff;font-weight:600;font-size:14px;padding:12px;border-radius:6px;margin-top:10px}
+.bt:active{background:#2968c8}
+
+.conta{max-width:1100px;margin:4px auto 18px;padding:0 12px}
+.conta div{background:#fff;border-radius:8px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.conta strong{font-size:14px}
+.conta small{font-size:12px;color:#777;display:block;margin-top:3px}
+.conta .bt2{background:#3483fa;color:#fff;font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:5px}
+.conta .entrar{font-size:12px;color:#3483fa;margin-left:10px}
+
+.rodape{background:#fff;border-top:1px solid #e0e0e0;padding:22px 12px 30px;margin-top:10px}
+.rodape-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font-size:12px;color:#666}
+.rodape-in strong{display:block;color:#333;margin-bottom:7px;font-size:12px}
+.rodape-in a{display:block;padding:3px 0}
+.selo{max-width:1100px;margin:18px auto 0;font-size:11px;color:#999;text-align:center}
+
+.view{display:none}
+.view.on{display:block}
+
+.trilha-topo{max-width:1100px;margin:0 auto;padding:10px 12px 0;font-size:12px;color:#666;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.trilha-topo a{color:#666}
+.trilha-topo span{color:#bbb}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 12px 34px}
+.produto{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+.col-esq{display:contents}
+.galeria{order:1}
+.compra{order:2;position:static}
+.col-esq > .bloco:nth-of-type(1){order:3}
+.col-esq > .bloco:nth-of-type(2){order:4}
+.col-esq > .bloco:nth-of-type(3){order:5}
+.col-esq > .bloco:nth-of-type(4){order:6}
+.bloco{background:#fff;border-radius:8px;padding:18px}
+.bloco h2{font-size:18px;font-weight:600;margin-bottom:12px;color:#333}
+.galeria{background:#fff;border-radius:8px;padding:14px;display:grid;grid-template-columns:56px 1fr;gap:12px;position:relative}
+.minis{display:flex;flex-direction:column;gap:8px}
+.minis img{width:56px;height:56px;object-fit:contain;border:1px solid #ddd;border-radius:4px;background:#fff;padding:2px;cursor:pointer}
+.minis img.on{border:2px solid #3483fa}
+.foto-principal{display:flex;align-items:center;justify-content:center;min-height:340px}
+.foto-principal img{max-height:520px;object-fit:contain;margin:0 auto}
+.tag-off{position:absolute;top:14px;right:14px;background:#ff5a00;color:#fff;font-size:12px;font-weight:700;padding:5px 8px;border-radius:4px;z-index:3}
+.compra{background:#fff;border-radius:8px;padding:16px;position:sticky;top:64px;display:flex;flex-direction:column;gap:9px}
+.estado{font-size:12px;color:#666}
+.estado b{color:#333}
+.titulo{font-size:20px;line-height:1.25;font-weight:600;color:#333}
+.nota-linha{display:flex;align-items:center;gap:6px;font-size:12px;color:#666}
+.nota-linha a{color:#3483fa}
+.estrelas{color:#3483fa;letter-spacing:-1px;font-size:13px}
+.preco-l{font-size:34px;font-weight:400;color:#333;line-height:1;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.preco-l .desc{font-size:15px;color:#00a650;font-weight:600}
+.pix-l{font-size:14px;color:#00a650;font-weight:600}
+.pix-l b{font-size:16px}
+.parc-l{font-size:14px;color:#333}
+.parc-l a{color:#3483fa;display:block;font-size:12px;margin-top:2px}
+.frete-box{background:#e8f7ec;border-radius:6px;padding:9px 10px;font-size:12.5px;color:#0b7a3b;font-weight:600;line-height:1.4}
+.frete-box b{display:block;font-size:13.5px}
+.estoque{font-size:12.5px;color:#d13b0a;font-weight:700}
+.cron{font-variant-numeric:tabular-nums;background:#fff4ef;border:1px solid #ffd9c7;border-radius:4px;padding:6px 8px;font-size:12.5px;color:#d13b0a;font-weight:700;text-align:center}
+label.qtd{font-size:12px;color:#666}
+select{width:100%;padding:8px;border:1px solid #ddd;border-radius:4px;font-size:13px;background:#fff;margin-top:4px;font-family:inherit}
+.btn{display:block;text-align:center;border:0;width:100%;padding:13px;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn-comprar{background:#3483fa;color:#fff}
+.btn-comprar:active{background:#2968c8}
+.btn-carrinho{background:#e3f0ff;color:#3483fa}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.seguro{font-size:11.5px;color:#666;display:flex;gap:6px;line-height:1.4}
+.seguro b{color:#333}
+.vendedor{border-top:1px solid #eee;padding-top:10px;font-size:12px;color:#666}
+.vendedor strong{display:block;color:#333;font-size:13px;margin-bottom:2px}
+.vendedor .lider{color:#00a650;font-weight:700;font-size:12px}
+.reputacao{display:flex;gap:2px;margin:6px 0 4px}
+.reputacao i{height:6px;flex:1;border-radius:1px;background:#e6e6e6}
+.reputacao i.on{background:#00a650}
+.reputacao-txt{font-size:11px;color:#666}
+.garantia{border-top:1px solid #eee;padding-top:10px;font-size:12px;color:#333;line-height:1.45}
+.garantia b{display:block;margin-bottom:3px}
+.pagamentos{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pagamentos span{font-size:10.5px;background:#f3f3f3;border-radius:3px;padding:3px 6px;color:#666}
+.desc p{font-size:14px;line-height:1.6;color:#444;margin-bottom:10px}
+.desc ul{margin:0 0 10px 18px}
+.desc li{font-size:14px;line-height:1.6;color:#444}
+.extra{display:none}
+.extra.aberto{display:block}
+.ver-mais{color:#3483fa;font-size:13px;font-weight:600;cursor:pointer;display:inline-block;margin-top:4px;border:0;background:none;font-family:inherit}
+.resumo-nota{display:flex;gap:18px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.resumo-nota .grande{font-size:40px;font-weight:600;line-height:1}
+.barras{display:flex;flex-direction:column;gap:3px;min-width:180px}
+.barra{display:flex;align-items:center;gap:6px;font-size:11px;color:#666}
+.barra .t{flex:1;height:7px;background:#eee;border-radius:4px;overflow:hidden}
+.barra .t i{display:block;height:100%;background:#3483fa}
+.review{border-top:1px solid #eee;padding:12px 0;font-size:13px;color:#444;line-height:1.5}
+.review .topo{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.avatar{width:28px;height:28px;border-radius:50%;background:#3483fa;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.review .nome{font-weight:600;font-size:12.5px;color:#333}
+.review .data{font-size:11px;color:#999}
+.verif{font-size:11px;color:#00a650;font-weight:600}
+.util{font-size:11.5px;color:#666;margin-top:6px}
+.pergunta{padding:12px 0;border-top:1px solid #eee;font-size:13px}
+.pergunta .p{font-weight:600;color:#333;margin-bottom:4px}
+.pergunta .r{color:#444;line-height:1.5}
+.pergunta .r b{color:#3483fa}
+.relacionados{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rel{border:1px solid #eee;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.rel img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:8px}
+.rel .r-nome{font-size:11.5px;color:#333;padding:0 8px;height:44px;overflow:hidden;line-height:1.3}
+.rel .r-preco{font-size:14px;font-weight:600;padding:6px 8px 10px}
+
+.cart-wrap{max-width:760px;margin:0 auto;padding:16px 12px 40px}
+.cart-item{background:#fff;border-radius:8px;padding:14px;display:grid;grid-template-columns:84px 1fr auto;gap:12px;margin-bottom:10px;align-items:center}
+.cart-item img{width:84px;height:84px;object-fit:contain}
+.ci-nome{font-size:13.5px;line-height:1.35;color:#333}
+.ci-preco{font-size:17px;font-weight:600;margin-top:6px}
+.qtd-box{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+.qtd-box button{width:26px;height:26px;border:1px solid #ddd;background:#fff;border-radius:4px;cursor:pointer;font-size:15px;line-height:1}
+.remover{font-size:11.5px;color:#3483fa;cursor:pointer;margin-top:8px;display:inline-block;background:none;border:0;font-family:inherit}
+.cart-total{background:#fff;border-radius:8px;padding:16px;margin-top:14px}
+.lt{display:flex;justify-content:space-between;padding:6px 0;font-size:13.5px;color:#666}
+.lt.tt{border-top:1px solid #eee;margin-top:8px;padding-top:12px;font-size:19px;font-weight:700;color:#333}
+.cart-vazio{background:#fff;border-radius:8px;padding:40px 20px;text-align:center;color:#666;font-size:14px}
+
+.ck{max-width:1000px;margin:0 auto;padding:16px 12px 40px;display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}
+.ck-col{display:flex;flex-direction:column;gap:14px}
+.campo{margin-bottom:12px}
+.campo label{display:block;font-size:12px;color:#666;margin-bottom:5px;font-weight:600}
+.campo input{width:100%;padding:11px 12px;border:1px solid #ddd;border-radius:5px;font-size:14px;font-family:inherit;outline:0}
+.campo input:focus{border-color:#3483fa}
+.campo.err input{border-color:#d13b0a;background:#fff8f5}
+.campo .msg{font-size:11px;color:#d13b0a;margin-top:4px;display:none}
+.campo.err .msg{display:block}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pgto{border:2px solid #ddd;border-radius:7px;padding:12px;margin-bottom:9px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:13.5px}
+.pgto.on{border-color:#3483fa;background:#f5f9ff}
+.pgto .ic{font-size:20px}
+.resumo{background:#fff;border-radius:8px;padding:16px;position:sticky;top:64px}
+.resumo h3{font-size:14px;margin-bottom:12px}
+.rl{display:flex;justify-content:space-between;font-size:12.5px;color:#666;padding:5px 0;gap:10px}
+.rl.tt{border-top:1px solid #eee;margin-top:8px;padding-top:11px;font-weight:700;color:#333;font-size:16px}
+.rpix{background:#e8f7ec;border-radius:6px;padding:9px;font-size:12px;color:#0b7a3b;font-weight:700;text-align:center;margin-top:8px}
+.cep-status{font-size:11px;margin-top:4px;display:block;min-height:14px}
+.cep-status.carregando{color:#3483fa}
+.cep-status.ok{color:#00a650;font-weight:600}
+.cep-status.erro{color:#d13b0a}
+input[readonly]{background:#fafafa;color:#666}
+
+.succ{max-width:620px;margin:0 auto;padding:40px 16px;text-align:center}
+.succ .ico{width:74px;height:74px;border-radius:50%;background:#e8f7ec;color:#00a650;font-size:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.succ h1{font-size:20px;margin-bottom:8px}
+.succ p{font-size:14px;color:#666;line-height:1.6;margin-bottom:16px}
+.succ .box{background:#fff;border-radius:8px;padding:16px;margin:16px 0;font-size:13px;text-align:left}
+.succ .box div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #eee}
+.succ .box div:first-child{border-top:0}
+
+.rt{max-width:640px;margin:0 auto;padding:16px 12px 40px}
+.rt .card2{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:14px}
+.rt .ct2{font-weight:700;font-size:17px;color:#131673;margin-bottom:4px}
+.rt .cs2{color:#666;font-size:13px;margin-bottom:14px}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #eee;font-size:13px}
+.kv span:first-child{color:#666}
+.kv span:last-child{font-weight:600;text-align:right;max-width:60%}
+.code{font-family:ui-monospace,Menlo,monospace;letter-spacing:.5px}
+.bar2{height:8px;background:#e8e8e8;border-radius:99px;overflow:hidden;margin:16px 0 10px}
+.bar2 i{display:block;height:100%;background:#00a650;border-radius:99px;transition:width 1.2s ease}
+.pv{background:#eef6ff;border-left:3px solid #3483fa;padding:10px 12px;border-radius:6px;font-size:13px;color:#1a4b8c;margin-top:8px}
+.stage{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.stage h2{font-size:16px;color:#131673;margin-bottom:6px}
+.stage p{font-size:14px;color:#555;line-height:1.5}
+.rt ol{list-style:none;margin-top:16px}
+.rt ol li{position:relative;padding:0 0 22px 28px;border-left:2px solid #e2e2e2;margin-left:6px}
+.rt ol li:last-child{border-left-color:transparent;padding-bottom:0}
+.rt ol li::before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:#c9c9c9;border:2px solid #fff}
+.rt ol li.on::before{background:#00a650;box-shadow:0 0 0 3px rgba(0,166,80,.15)}
+.rt ol li.on .t{color:#131673;font-weight:700}
+.t{font-size:14px;line-height:1.4}
+.m{font-size:12px;color:#666;margin-top:3px}
+
+@media(max-width:820px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .rodape-in{grid-template-columns:repeat(2,1fr)}
+  .produto{grid-template-columns:1fr}
+  .compra{position:static}
+  .relacionados{grid-template-columns:repeat(2,1fr)}
+  .foto-principal{min-height:250px}
+  .ck{grid-template-columns:1fr}
+  .resumo{position:static}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-row">
+    <a class="burger" href="https://www.mercadolivre.com.br/">&#9776;</a>
+    <a class="logo" href="https://www.mercadolivre.com.br/"><img src="https://http2.mlstatic.com/frontend-assets/ml-web-navigation/ui-navigation/6.6.95/mercadolibre/logo__large_plus.png" alt="Mercado Livre"></a>
+    <form class="busca" id="formBusca" action="https://lista.mercadolivre.com.br/" method="get">
+      <input id="q" name="as_word" type="search" placeholder="Estou buscando..." autocomplete="off" enterkeyhint="search">
+      <button type="submit">&#128269;</button>
+    </form>
+    <a class="cart" href="#/carrinho">&#128722;<span class="badge">0</span></a>
+  </div>
+</header>
+
+<div class="nav">
+  <a href="#/" data-own>Ofertas do dia</a>
+  <a href="https://lista.mercadolivre.com.br/celulares">Celulares</a>
+  <a href="https://lista.mercadolivre.com.br/eletronicos">Eletrônicos</a>
+  <a href="https://lista.mercadolivre.com.br/informatica">Informática</a>
+  <a href="https://lista.mercadolivre.com.br/frete-gratis">Frete grátis</a>
+</div>
+
+<main>
+<section id="view-home" class="view on">
+
+  <div class="carrossel">
+    <div class="trilha" id="trilha">
+      <a class="slide s1" href="https://www.mercadolivre.com.br/ofertas"><h1>&#9889; Queima de estoque — só hoje</h1><p>Frete grátis para todo o Brasil · 12x sem juros · Chega amanhã</p></a>
+      <a class="slide s2" href="https://www.mercadolivre.com.br/ofertas"><h1>12.12 · Cupons de até 50% OFF</h1><p>Ative seus cupons e economize em milhares de produtos</p></a>
+      <a class="slide s3" href="https://www.mercadolivre.com.br/ofertas"><h1>Ofertas relâmpago</h1><p>Preços que duram poucas horas. Aproveite antes que acabe</p></a>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+
+  <div class="faixa-frete"><div>Frete grátis em milhões de produtos a partir de R$ 19</div></div>
+
+  <div class="atalhos">
+    <a class="atalho" href="https://www.mercadolivre.com.br/ofertas"><span class="ic">&#9889;</span>Ofertaço</a>
+    <a class="atalho" href="https://lista.mercadolivre.com.br/cupom-de-desconto"><span class="ic">&#127915;</span>Cupons</a>
+    <a class="atalho" href="https://www.mercadopago.com.br/"><span class="ic">&#128179;</span>Mercado Pago</a>
+    <a class="atalho" href="https://lista.mercadolivre.com.br/supermercado"><span class="ic">&#128722;</span>Mercado</a>
+    <a class="atalho" href="https://lista.mercadolivre.com.br/mais-vendidos"><span class="ic">&#127942;</span>Mais vendidos</a>
+  </div>
+
+  <div class="cards-topo">
+    <div class="ct"><div><strong>Insira sua localização</strong><small>Veja prazos e custos de entrega</small></div><a class="bt2" href="https://www.mercadolivre.com.br/">Informar CEP</a></div>
+    <div class="ct"><div><strong>MENOS DE R$100</strong><small>Produtos com preço baixo</small></div><a class="bt2" href="https://www.mercadolivre.com.br/ofertas">Ver ofertas</a></div>
+    <div class="ct"><div><strong>COM GARANTIA</strong><small>Compra protegida</small></div><a class="bt2" href="https://www.mercadolivre.com.br/ajuda">Saiba mais</a></div>
+  </div>
+
+  <div class="grid" id="gridHome"></div>
+
+  <div class="conta">
+    <div>
+      <div><strong>Crie uma conta para melhorar sua experiência!</strong><small>Compre mais rápido e acompanhe seus pedidos</small></div>
+      <div><a class="bt2" href="https://www.mercadolivre.com.br/jms/mlb/lgz/login">Criar conta</a><a class="entrar" href="https://www.mercadolivre.com.br/jms/mlb/lgz/login">Já tem uma conta? Entrar</a></div>
+    </div>
+  </div>
+
+</section>
+
+<section id="view-produto" class="view"></section>
+<section id="view-carrinho" class="view"></section>
+<section id="view-checkout" class="view"></section>
+<section id="view-sucesso" class="view"></section>
+<section id="view-rastreio" class="view"></section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-in">
+    <div><strong>Como comprar</strong><a href="https://www.mercadolivre.com.br/ajuda">Como comprar</a><a href="https://www.mercadolivre.com.br/ajuda">Envios e entregas</a><a href="https://www.mercadolivre.com.br/ajuda">Métodos de pagamento</a><a href="https://www.mercadolivre.com.br/ajuda">Devoluções</a></div>
+    <div><strong>Segurança</strong><a href="https://www.mercadolivre.com.br/ajuda">Compra protegida</a><a href="https://www.mercadolivre.com.br/ajuda">Central de ajuda</a><a href="https://www.mercadolivre.com.br/ajuda">Privacidade</a><a href="https://www.mercadolivre.com.br/ajuda">Termos e condições</a></div>
+    <div><strong>Mercado Livre</strong><a href="https://www.mercadolivre.com.br/ajuda">Sobre nós</a><a href="https://www.mercadopago.com.br/">Mercado Pago</a><a href="https://lista.mercadolivre.com.br/mais-vendidos">Mais vendidos</a><a href="#/" data-own>Ofertas do dia</a></div>
+  </div>
+  <div class="selo">Mercado Livre · Compra protegida pelo Mercado Pago</div>
+</footer>
+
+<script>
+/* ============ CONFIGURAÇÃO ============ */
+const CFG = {
+  token: "APP_USR-4778348943408490-120718-9867070581201429870c23204738bc6a-168194176",
+  publicKey: "APP_USR-eab42bd2-892c-4316-91ab-73be68336583",
+  webhook: "https://SEUDOMINIO.com/api/webhook",
+  modo: "preferencia"
+};
+/* ====================================== */
+
+/* ============ DESTINOS EXTERNOS ============ */
+const ML  = "https://www.mercadolivre.com.br";
+const MLB = "https://lista.mercadolivre.com.br";
+const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const MLS = s => MLB + "/" + slug(s);
+/* ========================================== */
+
+const IMG_SW = [
+  "https://images.kabum.com.br/produtos/fotos/sync_mirakl/546948/xlarge/Smartwatch-Multi-M2-AmoLED-Touch-Bluetooth-Preto-Wr204_1795814654.jpg",
+  "https://images.kabum.com.br/produtos/fotos/sync_mirakl/546948/xlarge/Smartwatch-Multi-M2-AmoLED-Touch-Bluetooth-Preto-Wr204_1795814655.jpg",
+  "https://images.kabum.com.br/produtos/fotos/sync_mirakl/546948/xlarge/Smartwatch-Multi-M2-AmoLED-Touch-Bluetooth-Preto-Wr204_1795814656.jpg",
+  "https://images.kabum.com.br/produtos/fotos/sync_mirakl/546948/xlarge/Smartwatch-Multi-M2-AmoLED-Touch-Bluetooth-Preto-Wr204_1795814657.jpg"
+];
+const IMG_IP = "https://static.vowt.com.br/iceloshop/image/cache/produtos/631/apple-iphone-17-pro-max-icelo-shop-laranja-cosmico-6a2b1dfd4a37f-1400x1400-contain.webp";
+const IMG_ST = "https://images.kabum.com.br/produtos/fotos/1074997/kit-starlink-mini-x-internet-via-satelite-wi-fi-5-branca-02535308-501_1792699283_g.jpg";
+const IMG_BK = "https://images.kabum.com.br/produtos/fotos/sync_mirakl/1059363/xlarge/Bicicleta-El-trica-Jy-Mw-Scooter-500w-Sem-Cnh-3-Velocidades-Couro-Cor-preto_1793194714.png";
+
+const IMG_IP18 = "https://images.kabum.com.br/produtos/fotos/1072462/iphone-18-pro-max-apple-512gb-camera-de-48mp-a20-pro-tela-6-9-super-retina-xdr-prateado_1789069689_m.jpg";
+const IMG_IP18PRO = "https://images.kabum.com.br/produtos/fotos/1072450/iphone-18-pro-apple-1tb-camera-de-48mp-a20-pro-tela-6-3-super-retina-xdr-prateado_1789065881_m.jpg";
+const IMG_IP16 = "https://images.kabum.com.br/produtos/fotos/640913/iphone-16-apple-128gb-camera-dupla-de-48mp-tela-6-1-branco_1729624346_m.jpg";
+const IMG_AIRP = "https://images.kabum.com.br/produtos/fotos/926085/airpods-pro-3-apple-chip-h2-estojo-de-recarga-magsafe-usb-c-branco-mfhp4bz-a_1783364336_m.jpg";
+const IMG_AWU = "https://images.kabum.com.br/produtos/fotos/925502/apple-watch-ultra-3-gps-cellular-caixa-natural-de-titanio-de-49-mm-pulseira-loop-alpina-azul-clara-m-mewm4be-a_1760447427_m.jpg";
+const IMG_PS5 = "https://images.kabum.com.br/produtos/fotos/1050570/console-playstation-5-edicao-digital-825gb_1782735933_gg.jpg";
+const IMG_SW2 = "https://images.kabum.com.br/produtos/fotos/777177/console-nintendo-switch-2-256gb-preto-azul-e-vermelho_1758732034_m.jpg";
+const IMG_TV = "https://images.kabum.com.br/produtos/fotos/457708/smart-tv-55-polegadas-samsung-crystal-uhd-4k-3-hdmi-2-usb-bluetooth-wi-fi-gaming-hub-tela-sem-limites-alexa-built-in-un55cu8000gxzd_1698169972_gg.jpg";
+const IMG_AF = "https://images.kabum.com.br/produtos/fotos/460698/fritadeira-air-fry-sem-oleo-mondial-5l-1900w-220v-preto-e-inox-afn-50-bi_1694714043_gg.jpg";
+const IMG_GSH = "https://images5.kabum.com.br/produtos/fotos/sync_mirakl/1042745/medium/Rel-gio-Gshock-Smart-Watch-Masculino-G01c-Tatico-Militar-Modo-Esporte-Gps-A-Prova-D-gua-Tela-AmoLED_1779821022.jpg";
+const IMG_W11 = "https://images5.kabum.com.br/produtos/fotos/sync_mirakl/947105/medium/Smartwatch-W11-Pro-Mini-Series-11-42mm-Tela-AmoLED-Whatsapp-Gps-Nfc_1770928231.jpg";
+const IMG_MREX = "https://images2.kabum.com.br/produtos/fotos/sync_mirakl/1048672/medium/Smartwatch-Relogio-Prova-D-gua-M-Rex-4-Recebe-Notifica-es-Chamadas-Serie-10-Chatgpt-AI-GPS_1781201318.jpg";
+const IMG_L2 = "https://images9.kabum.com.br/produtos/fotos/sync_mirakl/546949/medium/Smartwatch-Multi-L2-Touch-Bluetooth-Rose-Wr203_1754078977.jpg";
+const IMG_RYZ = "https://images.kabum.com.br/produtos/fotos/1017110/processador-amd-ryzen-3-3200g-placa-mae-msi-a520m-a-pro_1773760278_m.jpg";
+const IMG_WC = "https://images.kabum.com.br/produtos/fotos/912532/water-cooler-mach1-chill-argb-360mm-amd-e-intel-preto-iev360bk_1778587647_m.jpg";
+
+/* imagens do kit (troque os links pelos seus) */
+const IMG_KIT_PULSEIRA_METAL = "https://ae-pic-a1.aliexpress-media.com/kf/S538b37c51ad74979986429c0903d4cbel.jpg";
+const IMG_KIT_PULSEIRA_NYLON = "https://m.media-amazon.com/images/I/71sUzM7fWIL._AC_UF894,1000_QL80_.jpg";
+const IMG_KIT_PELICULA = "https://images.tcdn.com.br/img/img_prod/662183/pelicula_de_vidro_3d_para_apple_watch_5_44mm_series_5_2523_2_20191111191157.jpg";
+const IMG_KIT_CAPINHA = "https://http2.mlstatic.com/D_NQ_NP_768735-MLB89414603966_082025-O-capa-case-protetora-silicone-smartwatch-3840424445mm.webp";
+const IMG_KIT_ROSE = "https://http2.mlstatic.com/D_NQ_NP_812758-MLA100085130159_122025-O.webp";
+const IMG_KIT_PRETO = "https://http2.mlstatic.com/D_NQ_NP_893127-MLA113618599182_072026-O.webp";
+const IMG_KIT_PRATA = "https://http2.mlstatic.com/D_NQ_NP_851051-MLA108171234900_032026-O.webp";
+const IMG_KIT_OURO = "https://http2.mlstatic.com/D_NQ_NP_686337-MLB114388781258_082026-O-pulseira-metal-aco-para-relogio-smartwatch-hw57-pro.webp";
+
+const P = [
+{
+  id:"p1", link:"", off:"55% OFF", restam:3, vendo:23,
+  titulo:"Apple iPhone 17 Pro Max 256GB Laranja Cósmico Lacrado",
+  imgs:[IMG_IP], velho:"R$ 9.129,00", preco:"R$ 4.108,05", pix:"R$ 3.902,65", parc:"em 12x R$ 342,34",
+  nota:"4.9", aval:"1.284", vendas:"+1.000 vendidos",
+  vendedor:"TECH IMPORT OFICIAL", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+5.000 vendas",
+  cat:["Celulares e Telefones","Celulares e Smartphones","Apple"],
+  desc:`<p><b>Apple iPhone 17 Pro Max 256GB Laranja Cósmico — lacrado, original, com nota fiscal e garantia de 12 meses.</b></p>
+  <p>Estrutura em titânio, tela Super Retina XDR ProMotion de 6,9" e o novo chip A19 Pro. Câmera tripla de 48MP com zoom óptico de até 8x, gravação em ProRes e bateria de longa duração com carregamento rápido USB-C.</p>
+  <p>Produto novo, na caixa, com todos os acessórios originais. Envio imediato em embalagem reforçada com rastreio completo.</p>`,
+  specs:["Marca: Apple","Modelo: iPhone 17 Pro Max","Armazenamento: 256GB","Cor: Laranja Cósmico","Tela: 6,9\" ProMotion 120Hz","Chip: A19 Pro","Câmeras: 48MP + 48MP + 12MP","Sistema: iOS 26","Condição: Novo, lacrado","Garantia: 12 meses"],
+  revs:[
+    ["R","Rodrigo M.","04 de dezembro de 2026","Chegou em 1 dia, lacrado, IMEI batendo com a nota. Aparelho top, bateria absurda. Vendedor respondeu na hora.","41"],
+    ["C","Camila S.","02 de dezembro de 2026","Comprei desconfiada do preço e chegou tudo certinho, original, na caixa. Já é o segundo que compro aqui.","28"],
+    ["F","Felipe A.","29 de novembro de 2026","Entrega rápida, produto impecável. Veio com nota fiscal e garantia. Recomendo demais.","19"]
+  ],
+  qs:[
+    ["É original e vem com nota fiscal?","Sim, produto 100% original, lacrado, com nota fiscal e garantia de 12 meses."],
+    ["Chega antes do Natal?","Sim, enviamos hoje mesmo. Para capitais chega em 1 dia útil."],
+    ["Tem em outra cor?","Temos laranja cósmico e preto. Me chame que monto o anúncio pra você."]
+  ]
+},
+{
+  id:"p2", link:"", off:"60% OFF", restam:5, vendo:17,
+  titulo:"Kit Starlink Mini X, Antena + Roteador, Internet via Satélite Wi-Fi 5",
+  imgs:[IMG_ST], velho:"R$ 1.799,00", preco:"R$ 719,60", pix:"R$ 683,62", parc:"em 10x R$ 71,96",
+  nota:"4.8", aval:"642", vendas:"+2.000 vendidos",
+  vendedor:"CONECTA SAT BRASIL", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+8.000 vendas",
+  cat:["Informática","Redes e Internet","Antenas"],
+  desc:`<p><b>Kit Starlink Mini X — internet via satélite de alta velocidade, portátil, com antena e roteador Wi-Fi 5 integrados.</b></p>
+  <p>Leve internet para qualquer lugar: sítio, praia, estrada, obra ou viagem. O Mini X é compacto, cabe na mochila e funciona apenas com energia (bivolt) ou power bank. Instalação em minutos, sem técnico e sem obra.</p>
+  <p>Ideal para quem precisa de conexão estável onde a fibra não chega. Acompanha cabos, suporte e manual.</p>`,
+  specs:["Tipo: kit de internet via satélite","Modelo: Mini X","Wi-Fi: 5 dual band","Alcance: até 30 metros","Alimentação: bivolt 110/220V","Resistência: IP67","Cor: branca","Inclui: antena, roteador, cabos, suporte","Garantia: 12 meses"],
+  revs:[
+    ["J","João P.","05 de dezembro de 2026","Moro na roça e não tinha internet. Montei em 5 minutos e já navego. Sinal excelente mesmo com chuva.","37"],
+    ["M","Marcia L.","03 de dezembro de 2026","Uso na van de viagem, funciona muito bem. Chegou antes do prazo e bem embalado.","22"],
+    ["T","Thiago R.","01 de dezembro de 2026","Pelo preço não esperava tanto. Conecta rápido e o alcance do Wi-Fi é bom. Recomendo.","15"]
+  ],
+  qs:[
+    ["Funciona no meio do mato, sem sinal de celular?","Sim, funciona em qualquer lugar com céu aberto. É internet via satélite."],
+    ["Precisa de mensalidade?","O kit é seu, sem fidelidade. Você ativa o plano que quiser direto no app."],
+    ["Acompanha os cabos e o suporte?","Sim, vem completo na caixa, com cabos, suporte e manual."]
+  ]
+},
+{
+  id:"p3", link:"", off:"55% OFF", restam:2, vendo:31,
+  titulo:"Bicicleta Elétrica JY MW 500W Sem CNH 3 Velocidades Couro Preto",
+  imgs:[IMG_BK], velho:"R$ 4.189,00", preco:"R$ 1.885,05", pix:"R$ 1.790,80", parc:"em 12x R$ 157,09",
+  nota:"4.7", aval:"318", vendas:"+700 vendidos",
+  vendedor:"MOVE BIKE STORE", lider:"MercadoLíder Gold", rep:4, pos:"96%", vendasTxt:"+1.200 vendas",
+  cat:["Esportes e Fitness","Ciclismo","Bicicletas Elétricas"],
+  desc:`<p><b>Bicicleta Elétrica JY MW 500W — não precisa de CNH, 3 velocidades, banco em couro, até 40 km de autonomia.</b></p>
+  <p>Perfeita para o dia a dia: vai ao trabalho, mercado e faculdade sem gastar com gasolina, estacionamento ou transporte. Motor de 500W com aceleração suave, freio a disco nas duas rodas e suspensão dianteira.</p>
+  <p>Bateria removível de lítio com carregador bivolt incluso. Chega semi-montada, com ferramentas e manual.</p>`,
+  specs:["Modelo: JY MW","Motor: 500W","Bateria: lítio 48V removível","Autonomia: até 40 km","Velocidades: 3 níveis","Freio: disco dianteiro e traseiro","Pneus: 26\"","Cor: preto com couro","Não exige CNH","Garantia: 12 meses"],
+  revs:[
+    ["A","Anderson F.","06 de dezembro de 2026","Montei em 20 minutos, muito fácil. Já economizei de ônibus no primeiro dia. Motor forte e a bateria aguenta bem.","26"],
+    ["P","Patrícia G.","04 de dezembro de 2026","Chegou antes do prazo, bem embalada e completa. Uso para ir trabalhar todos os dias, superou o esperado.","18"],
+    ["L","Lucas V.","30 de novembro de 2026","Ótimo custo-benefício. Freia bem e é confortável. Vendedor atencioso tirou minhas dúvidas antes da compra.","12"]
+  ],
+  qs:[
+    ["Precisa de CNH para andar?","Não, é bicicleta elétrica com pedal assistido. Não exige CNH nem placa."],
+    ["Quantos km faz com uma carga?","Até 40 km dependendo do peso e do relevo. O carregador é bivolt e carrega em 4h."],
+    ["Chega montada?","Chega semi-montada, com manual e ferramentas. Montagem de 20 minutos."]
+  ]
+},
+{
+  id:"p4", link:"", off:"57% OFF", restam:4, vendo:41,
+  titulo:"2026 Smartwatch 7/8 IN 1 AMOLED Full Touch Screen 38/45mm Relógio Inteligente Bluetooth Call",
+  imgs:IMG_SW, velho:"R$ 349,90", preco:"R$ 149,90", pix:"R$ 142,40", parc:"em 10x R$ 14,99",
+  nota:"4.8", aval:"2.140", vendas:"+9.000 vendidos",
+  vendedor:"SMART STORE BR", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+22.000 vendas",
+  cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
+  desc:`<p><b>Smartwatch 7/8 IN 1 com tela AMOLED Full Touch, 38/45mm — chamadas por Bluetooth, monitor cardíaco e mais de 100 modos esportivos.</b></p>
+  <p>Receba e faça ligações direto no pulso, leia mensagens do WhatsApp e controle a música do celular. Tela AMOLED de alto brilho, visível até no sol, com pulseira em silicone hipoalergênico e fecho de segurança.</p>
+  <p>Monitora batimentos, oxigenação, sono e passos. Resistente a respingos, com bateria de até 7 dias. Acompanha pulseira extra, cabo magnético e manual.</p>`,
+  specs:["Tela: AMOLED Full Touch 1.9\"","Tamanhos: 38mm e 45mm","Funções: 8 em 1","Modos esportivos: +100","Resistência: IP67","Bateria: até 7 dias","Carregamento: magnético","Compatibilidade: Android e iOS","Inclui: relógio, pulseira extra, cabo, manual","Garantia: 12 meses"],
+  revs:[
+    ["B","Bruna C.","06 de dezembro de 2026","Melhor que imaginava pela faixa de preço. Tela linda, recebe ligação e as notificações funcionam. Chegou em 2 dias.","58"],
+    ["D","Diego N.","05 de dezembro de 2026","Comprei para treinar, marca os passos e a frequência certinho. Bateria dura a semana toda. Vale cada centavo.","44"],
+    ["S","Sabrina T.","03 de dezembro de 2026","Presenteei meu marido e ele amou. Veio com pulseira extra e embalagem caprichada. Recomendo o vendedor.","31"]
+  ],
+  qs:[
+    ["Dá para fazer e receber ligações?","Sim, tem alto-falante e microfone integrados. Conecta no celular por Bluetooth."],
+    ["Vem com pulseira extra?","Sim, acompanha uma segunda pulseira e o cabo de carregamento magnético."],
+    ["Funciona com iPhone?","Funciona com Android e iOS pelo app. Enviamos o link do app na nota."]
+  ]
+},
+{
+  id:"p5", link:"", off:"55% OFF", restam:3, vendo:29,
+  titulo:"Apple iPhone 18 Pro Max 512GB Prateado Lacrado com Nota Fiscal",
+  imgs:[IMG_IP18], velho:"R$ 12.705,24", preco:"R$ 5.717,36", pix:"R$ 5.431,49", parc:"em 12x R$ 476,45",
+  nota:"4.9", aval:"876", vendas:"+1.000 vendidos",
+  vendedor:"APPLE PREMIUM STORE", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+7.400 vendas",
+  cat:["Celulares e Telefones","Celulares e Smartphones","Apple"],
+  desc:`<p><b>iPhone 18 Pro Max 512GB Prateado — lacrado, original, com nota fiscal e garantia de 12 meses.</b></p>
+  <p>Chip A20 Pro, tela Super Retina XDR de 6,9" e sistema de câmera tripla Fusion de 48MP com gravação em 8K. Estrutura em titânio e bateria de longa duração com carregamento rápido.</p>
+  <p>Aparelho novo, na caixa, com todos os acessórios originais. Envio no mesmo dia com rastreio e embalagem reforçada.</p>`,
+  specs:["Marca: Apple","Modelo: iPhone 18 Pro Max","Armazenamento: 512GB","Cor: Prateado","Tela: 6,9\" Super Retina XDR","Chip: A20 Pro","Câmeras: tripla 48MP","Condição: Novo, lacrado","Nota fiscal: Sim","Garantia: 12 meses"],
+  revs:[
+    ["W","Wagner S.","06 de dezembro de 2026","Segundo aparelho que compro na loja. Sempre lacrado, rápido e com nota. Não tem erro.","33"],
+    ["N","Nathalia R.","04 de dezembro de 2026","Chegou em 1 dia útil, impecável. Câmera absurda, vale cada centavo.","27"],
+    ["E","Eduardo P.","01 de dezembro de 2026","Preço muito abaixo do mercado e produto original. Já indiquei para dois amigos.","21"]
+  ],
+  qs:[
+    ["Vem com nota fiscal?","Sim, nota fiscal em seu nome e garantia de 12 meses."],
+    ["É lacrado de fábrica?","Sim, lacre original. Você pode conferir o IMEI antes de abrir."],
+    ["Aceita troca em outro modelo?","Sim, me chame no chat que resolvo para você."]
+  ]
+},
+{
+  id:"p6", link:"", off:"55% OFF", restam:4, vendo:22,
+  titulo:"Apple iPhone 18 Pro 1TB Prateado Original Lacrado",
+  imgs:[IMG_IP18PRO], velho:"R$ 14.849,10", preco:"R$ 6.682,10", pix:"R$ 6.347,99", parc:"em 12x R$ 556,84",
+  nota:"4.8", aval:"534", vendas:"+800 vendidos",
+  vendedor:"IPHONE OUTLET BR", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+4.900 vendas",
+  cat:["Celulares e Telefones","Celulares e Smartphones","Apple"],
+  desc:`<p><b>iPhone 18 Pro 1TB Prateado — a maior capacidade da linha, lacrado e com nota fiscal.</b></p>
+  <p>Tela de 6,3" Super Retina XDR, chip A20 Pro e câmera de 48MP com estabilização avançada. Acabamento em titânio e USB-C com transferência rápida.</p>
+  <p>Produto novo, na caixa, com garantia de 12 meses e envio imediato para todo o Brasil.</p>`,
+  specs:["Marca: Apple","Modelo: iPhone 18 Pro","Armazenamento: 1TB","Cor: Prateado","Tela: 6,3\" Super Retina XDR","Chip: A20 Pro","Condição: Novo, lacrado","Garantia: 12 meses"],
+  revs:[
+    ["V","Vanessa L.","05 de dezembro de 2026","1TB por esse preço é surreal. Chegou perfeito e com nota.","29"],
+    ["G","Gustavo M.","03 de dezembro de 2026","Entrega no prazo, produto lacrado. Loja séria.","17"],
+    ["H","Helena C.","30 de novembro de 2026","Comprei para trabalhar com vídeo, desempenho excelente.","14"]
+  ],
+  qs:[
+    ["É 1TB mesmo?","Sim, versão 1TB, lacrada de fábrica."],
+    ["Tem garantia Apple?","Além da garantia Apple, você tem 12 meses da loja."],
+    ["Chega rápido?","Enviamos em até 24h, com rastreio."]
+  ]
+},
+{
+  id:"p7", link:"", off:"50% OFF", restam:5, vendo:26,
+  titulo:"Apple iPhone 16 128GB Branco Lacrado com Nota Fiscal",
+  imgs:[IMG_IP16], velho:"R$ 4.229,90", preco:"R$ 2.114,95", pix:"R$ 2.009,20", parc:"em 12x R$ 176,25",
+  nota:"4.9", aval:"1.902", vendas:"+3.000 vendidos",
+  vendedor:"TECH CELL IMPORT", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+12.000 vendas",
+  cat:["Celulares e Telefones","Celulares e Smartphones","Apple"],
+  desc:`<p><b>iPhone 16 128GB Branco — lacrado, original, com nota fiscal e garantia de 12 meses.</b></p>
+  <p>Tela Super Retina XDR de 6,1", chip A18 e câmera dupla de 48MP com fotos noturnas de alta qualidade. Botão de ação e USB-C.</p>
+  <p>Aparelho novo na caixa, com acessórios originais. O modelo mais vendido da linha, com envio imediato.</p>`,
+  specs:["Marca: Apple","Modelo: iPhone 16","Armazenamento: 128GB","Cor: Branco","Tela: 6,1\" Super Retina XDR","Chip: A18","Câmera: dupla 48MP","Condição: Novo, lacrado","Garantia: 12 meses"],
+  revs:[
+    ["I","Isabela F.","06 de dezembro de 2026","Chegou rapidinho, lacrado e original. Melhor compra do ano.","52"],
+    ["R","Renan T.","04 de dezembro de 2026","Comprei para minha mãe, ela amou. Vendedor atencioso.","38"],
+    ["K","Karina B.","02 de dezembro de 2026","Produto novo, com nota e garantia. Recomendo de olhos fechados.","24"]
+  ],
+  qs:[
+    ["É novo ou usado?","Novo, lacrado de fábrica, com nota fiscal."],
+    ["Quantos dias para chegar?","Enviamos hoje. Para capitais chega em 1 dia útil."],
+    ["Tem em outra cor?","Temos branco e preto. Me chame para montar o anúncio."]
+  ]
+},
+{
+  id:"p8", link:"", off:"55% OFF", restam:6, vendo:34,
+  titulo:"Apple AirPods Pro 3 com Cancelamento de Ruído e Estojo MagSafe USB-C",
+  imgs:[IMG_AIRP], velho:"R$ 2.202,00", preco:"R$ 990,90", pix:"R$ 941,35", parc:"em 10x R$ 99,09",
+  nota:"4.8", aval:"3.410", vendas:"+6.000 vendidos",
+  vendedor:"AUDIO PREMIUM BR", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+18.000 vendas",
+  cat:["Eletrônicos, Áudio e Vídeo","Áudio","Fones de Ouvido"],
+  desc:`<p><b>AirPods Pro 3 original — cancelamento ativo de ruído, áudio espacial e estojo MagSafe com USB-C.</b></p>
+  <p>Som imersivo com chip H2, modo transparência e até 6 horas de bateria por carga. Estojo com recarga por MagSafe, USB-C e Qi.</p>
+  <p>Produto novo, lacrado, com nota fiscal e garantia de 12 meses. Envio imediato.</p>`,
+  specs:["Marca: Apple","Modelo: AirPods Pro 3","Conexão: Bluetooth","Estojo: MagSafe USB-C","Cancelamento de ruído: Sim","Resistência: IP54","Condição: Novo, lacrado","Garantia: 12 meses"],
+  revs:[
+    ["M","Marina D.","06 de dezembro de 2026","Original, som absurdo de bom. O cancelamento de ruído é outro nível.","61"],
+    ["O","Otávio R.","03 de dezembro de 2026","Chegou lacrado e funcionando perfeitamente. Vale muito.","40"],
+    ["A","Aline P.","01 de dezembro de 2026","Uso no trabalho, isola tudo. Entrega rápida.","29"]
+  ],
+  qs:[
+    ["É original?","Sim, original, lacrado, com número de série conferível."],
+    ["Vem com nota fiscal?","Sim, nota fiscal em seu nome e garantia de 12 meses."],
+    ["Funciona em Android?","Funciona, mas os recursos completos são no iPhone."]
+  ]
+},
+{
+  id:"p9", link:"", off:"70% OFF", restam:3, vendo:19,
+  titulo:"Apple Watch Ultra 3 49mm Titânio com Pulseira Loop Alpina",
+  imgs:[IMG_AWU], velho:"R$ 5.030,87", preco:"R$ 1.509,26", pix:"R$ 1.433,80", parc:"em 12x R$ 125,77",
+  nota:"4.9", aval:"412", vendas:"+600 vendidos",
+  vendedor:"WATCH PRIME", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+3.100 vendas",
+  cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
+  desc:`<p><b>Apple Watch Ultra 3, caixa de titânio 49mm, GPS + Cellular, com pulseira Loop Alpina azul-clara.</b></p>
+  <p>Tela sempre ativa de alto brilho, resistência a água até 100m, GPS de dupla frequência e bateria para vários dias em uso normal.</p>
+  <p>Produto novo, lacrado, com nota fiscal e garantia de 12 meses.</p>`,
+  specs:["Marca: Apple","Modelo: Watch Ultra 3","Caixa: titânio 49mm","Conexão: GPS + Cellular","Pulseira: Loop Alpina M","Resistência: 100m","Condição: Novo, lacrado","Garantia: 12 meses"],
+  revs:[
+    ["F","Fernando A.","05 de dezembro de 2026","Relógio top, tela enorme e bateria ótima. Chegou antes do prazo.","35"],
+    ["T","Tatiane M.","03 de dezembro de 2026","Presente pro meu esposo, ele ficou impressionado. Original.","26"],
+    ["C","Caio B.","29 de novembro de 2026","Uso pra trilha, GPS preciso e resistência de verdade.","18"]
+  ],
+  qs:[
+    ["É o Ultra 3 mesmo?","Sim, Ultra 3, caixa de titânio 49mm, lacrado."],
+    ["Vem com nota fiscal?","Sim, nota fiscal e garantia de 12 meses."],
+    ["Funciona com qualquer operadora?","Sim, versão Cellular compatível com eSIM das principais operadoras."]
+  ]
+},
+{
+  id:"p10", link:"", off:"55% OFF", restam:3, vendo:44,
+  titulo:"Console PlayStation 5 Slim Digital 825GB com Controle DualSense",
+  imgs:[IMG_PS5], velho:"R$ 4.599,00", preco:"R$ 2.069,55", pix:"R$ 1.966,07", parc:"em 12x R$ 172,46",
+  nota:"4.9", aval:"2.870", vendas:"+4.000 vendidos",
+  vendedor:"GAME HOUSE OFICIAL", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+15.000 vendas",
+  cat:["Games","PlayStation 5","Consoles"],
+  desc:`<p><b>PlayStation 5 Slim Digital 825GB — console novo, com controle DualSense e Astro's Playroom pré-instalado.</b></p>
+  <p>SSD ultraveloz, gráficos em 4K com Ray Tracing e até 120 fps nos jogos compatíveis. Design Slim compacto, com retrocompatibilidade para mais de 8.500 jogos de PS4.</p>
+  <p>Produto novo, na caixa, com garantia de 12 meses e envio em embalagem reforçada.</p>`,
+  specs:["Marca: Sony","Modelo: PS5 Slim Digital","Armazenamento: 825GB SSD","Edição: Digital","Controle: DualSense incluso","Resolução: até 4K 120Hz","Condição: Novo, lacrado","Garantia: 12 meses"],
+  revs:[
+    ["L","Leonardo S.","06 de dezembro de 2026","Chegou rápido e lacrado. Console silencioso, carregamento instantâneo.","57"],
+    ["D","Daniela R.","04 de dezembro de 2026","Comprei pro meu filho, chegou antes do aniversário. Perfeito.","42"],
+    ["B","Bruno C.","02 de dezembro de 2026","Preço muito bom, produto original. Recomendo a loja.","30"]
+  ],
+  qs:[
+    ["É o Slim digital?","Sim, PS5 Slim edição digital 825GB, lacrado."],
+    ["Acompanha jogos?","Acompanha Astro's Playroom pré-instalado."],
+    ["Tem garantia?","Sim, 12 meses de garantia."]
+  ]
+},
+{
+  id:"p11", link:"", off:"55% OFF", restam:4, vendo:38,
+  titulo:"Console Nintendo Switch 2 256GB Preto, Azul e Vermelho",
+  imgs:[IMG_SW2], velho:"R$ 4.199,00", preco:"R$ 1.889,55", pix:"R$ 1.795,07", parc:"em 12x R$ 157,46",
+  nota:"4.8", aval:"1.140", vendas:"+2.000 vendidos",
+  vendedor:"NINTENDO STORE BR", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+6.200 vendas",
+  cat:["Games","Nintendo","Consoles"],
+  desc:`<p><b>Nintendo Switch 2 256GB — console híbrido, joga na TV e no modo portátil, com Joy-Con 2.</b></p>
+  <p>Tela LCD de 7,9" com resolução até 4K na TV, 256GB de armazenamento interno e novos Joy-Con magnéticos. Compatível com o catálogo Switch.</p>
+  <p>Produto novo, lacrado, com nota fiscal e garantia de 12 meses.</p>`,
+  specs:["Marca: Nintendo","Modelo: Switch 2","Armazenamento: 256GB","Tela: LCD 7,9\"","Controles: Joy-Con 2","Condição: Novo, lacrado","Garantia: 12 meses"],
+  revs:[
+    ["P","Paulo H.","05 de dezembro de 2026","Console incrível, chegou lacrado e bem embalado.","31"],
+    ["R","Roberta M.","03 de dezembro de 2026","Comprei para jogar com as crianças, todo mundo amou.","25"],
+    ["M","Marcos V.","30 de novembro de 2026","Entrega rápida e produto original. Recomendo.","16"]
+  ],
+  qs:[
+    ["É o Switch 2?","Sim, modelo Switch 2 256GB, lacrado."],
+    ["Roda jogos do Switch 1?","Sim, é compatível com o catálogo anterior."],
+    ["Tem garantia?","Sim, 12 meses."]
+  ]
+},
+{
+  id:"p12", link:"", off:"50% OFF", restam:2, vendo:33,
+  titulo:"Smart TV 55 Polegadas Samsung Crystal UHD 4K, 3 HDMI, Wi-Fi, Alexa",
+  imgs:[IMG_TV], velho:"R$ 2.820,55", preco:"R$ 1.410,28", pix:"R$ 1.339,77", parc:"em 12x R$ 117,52",
+  nota:"4.7", aval:"688", vendas:"+900 vendidos",
+  vendedor:"TV SMART STORE", lider:"MercadoLíder Gold", rep:4, pos:"97%", vendasTxt:"+2.800 vendas",
+  cat:["Eletrônicos, Áudio e Vídeo","TV","Smart TV"],
+  desc:`<p><b>Smart TV Samsung 55" Crystal UHD 4K com Tizen, Gaming Hub, Alexa integrada e 3 entradas HDMI.</b></p>
+  <p>Imagem 4K com Dynamic Crystal Color, som em movimento virtual e design AirSlim de apenas 2,5cm. Acesso a Netflix, YouTube, Prime Video e mais de 65 canais gratuitos.</p>
+  <p>Produto novo, na caixa, com garantia de 12 meses. Envio com embalagem reforçada.</p>`,
+  specs:["Marca: Samsung","Modelo: UN55CU8000","Tamanho: 55\"","Resolução: 4K UHD","Sistema: Tizen","HDMI: 3","Wi-Fi: Sim","Condição: Novo, lacrado","Garantia: 12 meses"],
+  revs:[
+    ["S","Sérgio L.","06 de dezembro de 2026","Imagem excelente, chegou rápido e sem avaria. Custo-benefício absurdo.","36"],
+    ["A","Amanda T.","04 de dezembro de 2026","Montamos na sala, som e imagem muito bons. Recomendo.","21"],
+    ["J","Juliano P.","01 de dezembro de 2026","TV grande, leve e bonita. Entrega dentro do prazo.","14"]
+  ],
+  qs:[
+    ["Vem com suporte de parede?","Não, acompanha apenas os pés de mesa."],
+    ["Tem Alexa integrada?","Sim, controle por voz Alexa integrado."],
+    ["É nova?","Sim, nova, lacrada e com garantia de 12 meses."]
+  ]
+},
+{
+  id:"p13", link:"", off:"50% OFF", restam:6, vendo:47,
+  titulo:"Fritadeira Elétrica Air Fryer Mondial 5L 1900W Antiaderente",
+  imgs:[IMG_AF], velho:"R$ 345,34", preco:"R$ 172,67", pix:"R$ 164,04", parc:"em 10x R$ 17,27",
+  nota:"4.8", aval:"4.230", vendas:"+12.000 vendidos",
+  vendedor:"COZINHA PRATICA", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+31.000 vendas",
+  cat:["Casa e Construção","Eletrodomésticos","Fritadeiras"],
+  desc:`<p><b>Air Fryer Mondial 5 litros, 1900W — frita, assa e gratina sem óleo, com cesto antiaderente.</b></p>
+  <p>Circulação de ar quente, timer de 60 minutos, controle de temperatura até 200°C e desligamento automático com aviso sonoro. Cuba e cesto removíveis para facilitar a limpeza.</p>
+  <p>Produto novo, na caixa, com livro de receitas e garantia de 12 meses.</p>`,
+  specs:["Marca: Mondial","Modelo: AFN-50-BI","Capacidade: 5L","Potência: 1900W","Voltagem: 220V","Revestimento: antiaderente","Condição: Novo, lacrado","Garantia: 12 meses"],
+  revs:[
+    ["C","Cristiane A.","06 de dezembro de 2026","Uso todo dia, não gruda nada e é fácil de limpar. Chegou rápido.","68"],
+    ["W","Wesley M.","05 de dezembro de 2026","Melhor compra da cozinha. Batata frita perfeita sem óleo.","51"],
+    ["F","Fabiana R.","02 de dezembro de 2026","Presente pra minha irmã, ela amou. Produto original.","37"]
+  ],
+  qs:[
+    ["É 220V?","Sim, versão 220V, 1900W."],
+    ["Vem com livro de receitas?","Sim, acompanha livro de receitas e manual."],
+    ["O cesto é antiaderente?","Sim, antiaderente Duraflon e removível."]
+  ]
+},
+{
+  id:"p14", link:"", off:"63% OFF", restam:4, vendo:21,
+  titulo:"Relógio GShock Smart Watch Masculino G01c Tático Militar Tela AMOLED",
+  imgs:[IMG_GSH], velho:"R$ 216,91", preco:"R$ 79,90", pix:"R$ 75,90", parc:"em 10x R$ 7,99",
+  nota:"4.7", aval:"1.560", vendas:"+5.000 vendidos",
+  vendedor:"RELOGIO MILITAR BR", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+9.800 vendas",
+  cat:["Relógios","Relógios Masculinos","Smartwatch"],
+  desc:`<p><b>Relógio tático G01c com tela AMOLED, GPS, modo esporte e resistência à água.</b></p>
+  <p>Design militar reforçado, pulseira em silicone, notificações de chamadas e mensagens e mais de 20 modos esportivos. Bateria de longa duração com carregamento magnético.</p>
+  <p>Produto novo, na caixa, com garantia de 12 meses.</p>`,
+  specs:["Modelo: G01c","Tela: AMOLED","Resistência: à prova d'água","Modos esportivos: +20","Carregamento: magnético","Condição: Novo","Garantia: 12 meses"],
+  revs:[
+    ["R","Ricardo N.","05 de dezembro de 2026","Relógio bonito e resistente, uso na obra e aguenta.","44"],
+    ["T","Thiago F.","03 de dezembro de 2026","Pelo preço é um achado. Tela grande e bateria boa.","32"],
+    ["M","Michel D.","30 de novembro de 2026","Chegou rápido, bem embalado. Recomendo.","19"]
+  ],
+  qs:[
+    ["Resiste à água?","Sim, resistente a respingos e uso esportivo."],
+    ["Recebe notificação?","Sim, notificações de chamadas e mensagens."],
+    ["Tem garantia?","Sim, 12 meses."]
+  ]
+},
+{
+  id:"p15", link:"", off:"62% OFF", restam:5, vendo:24,
+  titulo:"Smartwatch W11 Pro Series 11 42mm Tela AMOLED WhatsApp GPS NFC",
+  imgs:[IMG_W11], velho:"R$ 181,50", preco:"R$ 69,90", pix:"R$ 66,40", parc:"em 10x R$ 6,99",
+  nota:"4.8", aval:"1.870", vendas:"+7.000 vendidos",
+  vendedor:"SMART WATCH STORE", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+14.000 vendas",
+  cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
+  desc:`<p><b>W11 Pro 42mm com tela AMOLED, leitura de WhatsApp, GPS e NFC.</b></p>
+  <p>Visual premium com caixa metálica e pulseira em silicone, além de mostradores personalizáveis. Recebe mensagens e chamadas e monitora batimentos e sono.</p>
+  <p>Produto novo, na caixa, com pulseira extra e garantia de 12 meses.</p>`,
+  specs:["Modelo: W11 Pro","Tela: AMOLED 42mm","Funções: WhatsApp, GPS, NFC","Caixa: metálica","Condição: Novo","Garantia: 12 meses"],
+  revs:[
+    ["G","Gabriel S.","06 de dezembro de 2026","Parece relógio de marca, muito bonito. Chegou rápido.","49"],
+    ["L","Larissa M.","04 de dezembro de 2026","Leio as mensagens no pulso, prático demais.","33"],
+    ["V","Vitor A.","01 de dezembro de 2026","Bateria boa e tela nítida. Vale o preço.","20"]
+  ],
+  qs:[
+    ["Lê WhatsApp?","Sim, exibe as notificações do WhatsApp."],
+    ["Vem com pulseira extra?","Sim, acompanha uma pulseira extra."],
+    ["Tem NFC?","Sim, com função NFC."]
+  ]
+},
+{
+  id:"p16", link:"", off:"60% OFF", restam:3, vendo:18,
+  titulo:"Smartwatch M Rex 4 Série 10 Recebe Chamadas GPS à Prova d'Água",
+  imgs:[IMG_MREX], velho:"R$ 202,02", preco:"R$ 79,90", pix:"R$ 75,90", parc:"em 10x R$ 7,99",
+  nota:"4.6", aval:"2.240", vendas:"+8.000 vendidos",
+  vendedor:"TOP RELOGIOS", lider:"MercadoLíder Gold", rep:4, pos:"97%", vendasTxt:"+11.000 vendas",
+  cat:["Relógios","Relógios Masculinos","Smartwatch"],
+  desc:`<p><b>Smartwatch M Rex 4 — recebe chamadas, GPS e resistência à água, com visual esportivo.</b></p>
+  <p>Tela ampla, alto-falante integrado para chamadas e dezenas de modos esportivos. Monitora batimentos, passos e sono.</p>
+  <p>Produto novo, com cabo de carregamento e garantia de 12 meses.</p>`,
+  specs:["Modelo: M Rex 4","Funções: chamadas, GPS","Resistência: à prova d'água","Condição: Novo","Garantia: 12 meses"],
+  revs:[
+    ["D","Douglas P.","05 de dezembro de 2026","Atende o que promete, chama e recebe ligação.","28"],
+    ["A","Adriana L.","02 de dezembro de 2026","Presente de aniversário, ele gostou muito.","17"],
+    ["R","Rafael T.","29 de novembro de 2026","Barato e funcional, chegou rápido.","11"]
+  ],
+  qs:[
+    ["Faz chamadas?","Sim, faz e recebe chamadas por Bluetooth."],
+    ["É à prova d'água?","Sim, resistente para uso diário e esportivo."],
+    ["Tem garantia?","Sim, 12 meses."]
+  ]
+},
+{
+  id:"p17", link:"", off:"60% OFF", restam:5, vendo:20,
+  titulo:"Kit Smartwatch Multi L2 Touch Bluetooth + Pulseira de Metal, Pulseira de Nylon, Película e Capinha",
+  imgs:[IMG_L2, IMG_KIT_PULSEIRA_METAL, IMG_KIT_PULSEIRA_NYLON, IMG_KIT_PELICULA, IMG_KIT_CAPINHA],
+  variantes:[
+    {nome:"Rose", img:IMG_L2, imgs:[IMG_L2, "https://down-br.img.susercontent.com/file/1b297aae04a39359769e59cabf8adafa", "https://static-01.daraz.pk/p/1bb558c4a3344ffd7c1937067551d7dc.png", IMG_KIT_PELICULA, IMG_KIT_CAPINHA]},
+    {nome:"Preto", img:"https://www.havan.com.br/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/r/e/relogio-multilaser-tela-1-83-polegadas-protecao-ip67-l2_1015235.jpg", imgs:["https://www.havan.com.br/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/r/e/relogio-multilaser-tela-1-83-polegadas-protecao-ip67-l2_1015235.jpg", "https://cdn.shopify.com/s/files/1/0507/2846/8632/products/black_luxury-milanese-strap-for-garmin-forerun_variants-0_0c66613c-9a54-4fb7-ad3a-d3c2ca242951.jpg?v=1635779553", "https://cf.shopee.com.br/file/51a3c73425f7ee1409e045ea306568ef", IMG_KIT_PELICULA, IMG_KIT_CAPINHA]},
+    {nome:"Prata", img:IMG_KIT_PRATA, imgs:[IMG_KIT_PRATA, "https://www.stahlgear.nl/cdn/shop/files/Silber_84fa426b-9f7f-4743-a401-f4c75ac1c281.png?v=1774874328&width=1445", "https://doc.smarty.cz/pic/OA6T100501-600-600.jpg", IMG_KIT_PELICULA, IMG_KIT_CAPINHA]},
+    {nome:"Ouro", img:IMG_KIT_OURO, imgs:[IMG_KIT_OURO, "https://images.nexusapp.co/assets/91/47/56/68583296.jpg", "https://media.power-cdn.net/images/h-5ced98742d915f6f2a5db5aafa81a6e1/products/4128129/4128129_2_600x600_w_g.webp", IMG_KIT_PELICULA, IMG_KIT_CAPINHA]}
+  ],
+  velho:"R$ 199,00", preco:"R$ 79,90", pix:"R$ 75,90", parc:"em 10x R$ 7,99",
+  nota:"4.7", aval:"940", vendas:"+3.000 vendidos",
+  vendedor:"MULTI WEAR", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+5.600 vendas",
+  cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
+  desc:`<p><b>Combo completo: Smartwatch Multi L2 + pulseira de metal + pulseira de nylon + película 3D + capinha protetora — tudo em um único kit.</b></p>
+  <p>O L2 tem tela touch, Bluetooth e monitoramento de batimentos, oxigenação e sono, além de notificações de chamadas e mensagens no pulso. O kit acompanha duas pulseiras extras, uma de metal e uma de nylon, para você trocar o estilo em segundos, mais película 3D full cover e capinha protetora para cuidar da tela e da carcaça no dia a dia.</p>
+  <p>Disponível nas cores rose, preto, prata e ouro. Produto novo, na caixa, com garantia de 12 meses.</p>`,
+  specs:["Marca: Multi","Modelo: L2","Kit: relógio + 2 pulseiras + película + capinha","Pulseiras extras: metal e nylon","Película: 3D full cover","Capinha: protetora em TPU","Cores: rose, preto, prata e ouro","Tela: touch","Conexão: Bluetooth","Condição: Novo","Garantia: 12 meses"],
+  revs:[
+    ["J","Juliana R.","04 de dezembro de 2026","Vem o kit completo mesmo, com as duas pulseiras, película e capinha. A de metal é linda. Chegou antes do prazo.","31"],
+    ["P","Priscila M.","02 de dezembro de 2026","Presente pra minha filha, ela adorou a cor e as pulseiras extras.","22"],
+    ["N","Natália C.","28 de novembro de 2026","Kit bem completo pelo preço, já usei a película e a capinha. Recomendo.","13"]
+  ],
+  qs:[
+    ["Vem as duas pulseiras mesmo?","Sim, acompanha a pulseira de metal e a de nylon, além da película 3D e da capinha protetora."],
+    ["Quais cores você tem?","Rose, preto, prata e ouro. Escolha a cor aqui no anúncio."],
+    ["Tem garantia?","Sim, 12 meses."]
+  ]
+},
+{
+  id:"p18", link:"", off:"50% OFF", restam:4, vendo:25,
+  titulo:"Kit Processador AMD Ryzen 3 3200G + Placa-Mãe MSI A520M-A PRO",
+  imgs:[IMG_RYZ], velho:"R$ 899,00", preco:"R$ 449,50", pix:"R$ 427,02", parc:"em 10x R$ 44,95",
+  nota:"4.8", aval:"1.310", vendas:"+2.500 vendidos",
+  vendedor:"PC BUILD STORE", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+4.300 vendas",
+  cat:["Informática","Componentes","Kits de Upgrade"],
+  desc:`<p><b>Kit upgrade com processador AMD Ryzen 3 3200G e placa-mãe MSI A520M-A PRO.</b></p>
+  <p>Ryzen 3 3200G com 4 núcleos, gráfico integrado Radeon Vega 8 e cooler incluso. Placa-mãe MSI com suporte a Ryzen, slot M.2 e memória DDR4.</p>
+  <p>Produtos novos, com garantia de 12 meses. Ideal para montar um PC de entrada para estudo e trabalho.</p>`,
+  specs:["Processador: AMD Ryzen 3 3200G","Núcleos: 4","Gráfico: Radeon Vega 8","Placa-mãe: MSI A520M-A PRO","Memória: DDR4","Condição: Novo","Garantia: 12 meses"],
+  revs:[
+    ["E","Erick M.","06 de dezembro de 2026","Montei meu primeiro PC com esse kit, rodou tudo que preciso.","23"],
+    ["L","Luiz F.","03 de dezembro de 2026","Chegou rápido, peças novas e bem embaladas.","16"],
+    ["B","Beatriz S.","30 de novembro de 2026","Bom custo-benefício para escritório. Recomendo.","9"]
+  ],
+  qs:[
+    ["Vem com cooler?","Sim, o processador acompanha cooler original."],
+    ["Serve para jogos?","Roda jogos leves e e-sports em resolução baixa."],
+    ["Tem garantia?","Sim, 12 meses."]
+  ]
+},
+{
+  id:"p19", link:"", off:"50% OFF", restam:3, vendo:16,
+  titulo:"Water Cooler MACH1 CHILL ARGB 360mm AMD e Intel Preto",
+  imgs:[IMG_WC], velho:"R$ 599,99", preco:"R$ 299,99", pix:"R$ 284,99", parc:"em 10x R$ 30,00",
+  nota:"4.9", aval:"420", vendas:"+800 vendidos",
+  vendedor:"COOLER MASTER BR", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+2.100 vendas",
+  cat:["Informática","Componentes","Coolers"],
+  desc:`<p><b>Water Cooler MACH1 CHILL 360mm com iluminação ARGB e compatibilidade AMD e Intel.</b></p>
+  <p>Radiador de 360mm com três fans ARGB, bomba silenciosa e tubos reforçados. Refrigeração eficiente para processadores de alto desempenho.</p>
+  <p>Produto novo, na caixa, com kit de instalação e garantia de 12 meses.</p>`,
+  specs:["Modelo: CHILL 360mm","Iluminação: ARGB","Compatibilidade: AMD e Intel","Fans: 3x 120mm","Condição: Novo","Garantia: 12 meses"],
+  revs:[
+    ["M","Matheus R.","05 de dezembro de 2026","Refrigera muito bem, temperatura caiu 15 graus.","19"],
+    ["R","Renato A.","02 de dezembro de 2026","Bonito com ARGB e silencioso. Chegou rápido.","12"],
+    ["T","Tiago L.","29 de novembro de 2026","Produto de qualidade, instalação simples.","8"]
+  ],
+  qs:[
+    ["Serve em AM4?","Sim, compatível com AM4 e soquetes Intel."],
+    ["Tem ARGB?","Sim, iluminação ARGB nos três fans."],
+    ["Tem garantia?","Sim, 12 meses."]
+  ]
+},
+{
+  id:"p20", link:"", off:"50% OFF", restam:8, vendo:14,
+  titulo:"Pulseira para Smartwatch em Aço Inox Ajustável + Pulseira de Nylon, Kit 2 Peças",
+  imgs:[IMG_KIT_PULSEIRA_METAL, IMG_KIT_PULSEIRA_NYLON],
+  velho:"R$ 19,90", preco:"R$ 10,00", pix:"R$ 9,50", parc:"em 10x R$ 1,00",
+  nota:"4.8", aval:"186", vendas:"+400 vendidos",
+  vendedor:"MULTI WEAR", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+5.600 vendas",
+  cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Pulseiras para Smartwatch"],
+  desc:`<p><b>Kit com 2 pulseiras para smartwatch: uma em aço inox ajustável e uma em nylon, compatíveis com modelos de 38mm a 45mm.</b></p>
+  <p>A pulseira de aço tem elos removíveis e fecho de segurança, com acabamento escovado que não descasca. A de nylon é leve, respirável e seca rápido, ideal para treino e uso diário.</p>
+  <p>Instalação sem ferramenta: encaixe rápido nos pinos do relógio. Produto novo, com garantia de 12 meses.</p>`,
+  specs:["Tipo: kit de pulseiras para smartwatch","Material: aço inox e nylon","Peças: 2 pulseiras","Compatibilidade: 38mm a 45mm","Fecho: segurança com elos removíveis","Instalação: encaixe rápido","Condição: Novo","Garantia: 12 meses"],
+  revs:[
+    ["T","Tainá M.","06 de dezembro de 2026","A de metal é pesadinha e bonita, deu outra cara no relógio. A de nylon uso no treino. Chegou rápido.","24"],
+    ["C","Carlos E.","03 de dezembro de 2026","Encaixou certinho no meu relógio de 44mm, sem folga. Pelo preço, valeu muito.","17"],
+    ["R","Renata P.","30 de novembro de 2026","Comprei duas, uma pra mim e uma de presente. Acabamento bom e veio bem embalado.","11"]
+  ],
+  qs:[
+    ["Serve no meu relógio de 42mm?","Sim, é compatível com encaixes de 38mm a 45mm."],
+    ["Vem as duas pulseiras?","Sim, acompanha a pulseira de aço inox e a de nylon."],
+    ["Precisa de ferramenta para trocar?","Não, o encaixe é rápido, direto nos pinos do relógio."]
+  ]
+}
+,{
+  id:"p21", link:"", off:"62% OFF", restam:1, vendo:0,
+  titulo:"Kit Smartwatch X33 Mini 42mm + 5 Pulseiras + Fone Bluetooth",
+  imgs:[
+    "https://i.postimg.cc/pPjrQzdb/sr-relogio-pk-20261210-110831574-%281%29.jpg",
+    "https://i.postimg.cc/Vztv9nNf/sr-relogio-pk-20261210-110831572.jpg",
+    "https://i.postimg.cc/8TvcdMCk/sr-relogio-pk-20261210-110831573.jpg"
+  ],
+  velho:"R$ 159,00", preco:"R$ 59,90", pix:"R$ 56,90", parc:"em 12x R$ 4,99",
+  nota:"—", aval:"Avaliações demonstrativas", vendas:"",
+  vendedor:"VITRINE SMART", lider:"Loja independente", rep:0, pos:"—", vendasTxt:"",
+  cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
+  desc:`<p><b>Smartwatch X33 Mini de 42mm com tela IPS de 1,52 polegada, acompanhado de cinco pulseiras e fone Bluetooth.</b></p>
+  <p>O X33 Mini permite fazer e receber chamadas pelo Bluetooth, receber notificações do celular e acompanhar atividades do dia a dia. Conta também com monitoramento de sono, modos esportivos, controle remoto da câmera e da música, calculadora, cronômetro, assistente de voz e mostrador personalizável com foto.</p>
+  <p>A tela IPS tem resolução de 320 × 390 pixels. O relógio utiliza bateria de 220 mAh e carregamento por indução. É compatível com celulares Android e iOS.</p>
+  <p><b>O kit acompanha:</b> relógio X33 Mini, cinco pulseiras, um fone Bluetooth, cabo/carregador sem fio do relógio, cabo de carregamento do fone e manual. Confira as fotos do anúncio para identificar os itens e as cores incluídas.</p>
+  <p><b>Observação:</b> as funções de chamadas e notificações dependem da conexão Bluetooth com o celular. Os recursos de monitoramento são informativos e não substituem equipamentos médicos.</p>`,
+  specs:["Modelo: X33 Mini","Tamanho da caixa: 42 mm","Tela: IPS touchscreen de 1,52 polegada","Resolução: 320 × 390 pixels","Processador informado em anúncios do modelo: 7012F6","Bateria: 220 mAh","Carregamento: por indução","Conectividade: Bluetooth","Compatibilidade: Android e iOS","Funções: chamadas, notificações, sono, modos esportivos, controle de câmera e música, calculadora e cronômetro","Conteúdo: 1 relógio, 5 pulseiras, 1 fone Bluetooth, carregador do relógio, cabo do fone e manual"],
+  revs:[
+    ["A","Ana C.","Comentário demonstrativo","O tamanho de 42 mm ficou confortável no pulso. Gostei de poder trocar as pulseiras e personalizar a tela com uma foto.","—"],
+    ["R","Rafael M.","Comentário demonstrativo","Consegui parear com o celular e usar as notificações e o controle de música. O kit vem com bastante opção de pulseira.","—"],
+    ["J","Juliana P.","Comentário demonstrativo","O conjunto é prático para o dia a dia. O fone Bluetooth e as pulseiras extras deixam o kit mais completo.","—"]
+  ],
+  qs:[
+    ["Qual é o modelo e o tamanho do relógio?","É o X33 Mini, com caixa de 42 mm e tela IPS de 1,52 polegada."],
+    ["O relógio faz e recebe chamadas?","Sim. As chamadas são realizadas pelo Bluetooth, conectado ao celular compatível."],
+    ["O que vem na embalagem?","O kit inclui o smartwatch, cinco pulseiras, um fone Bluetooth, carregadores/cabos e manual, conforme a configuração apresentada no anúncio."]
+  ]
+}
+];
+
+const $ = s => document.querySelector(s);
+const num = s => Number(String(s).replace(/[^\d,]/g,'').replace(/\./g,'').replace(',','.'));
+const brl = n => 'R$ ' + n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+
+const LSC = 'ml_cart_v1';
+function getCart(){ try{ return JSON.parse(localStorage.getItem(LSC)) || []; }catch(e){ return []; } }
+function setCart(c){ localStorage.setItem(LSC, JSON.stringify(c)); pintarBadge(); }
+function addCart(id, q, v){ var c = getCart(), k = v || ''; var it = c.find(x => x.id === id && (x.v || '') === k); if(it){ it.q += q; } else { c.push({id:id, q:q, v:k}); } setCart(c); }
+function setQty(id, v, q){ var c = getCart(), k = v || ''; var it = c.find(x => x.id === id && (x.v || '') === k); if(!it) return; it.q = q; if(it.q < 1) c.splice(c.indexOf(it),1); setCart(c); }
+function remCart(id, v){ var k = v || ''; setCart(getCart().filter(x => !(x.id === id && (x.v || '') === k))); }
+function pintarBadge(){
+  var n = getCart().reduce((a,b) => a + b.q, 0);
+  document.querySelectorAll('.badge').forEach(function(b){ b.textContent = n; b.style.display = n ? 'block' : 'none'; });
+}
+function totalCart(){
+  return getCart().reduce(function(a, it){
+    var p = P.find(x => x.id === it.id);
+    return a + (p ? num(p.preco) * it.q : 0);
+  }, 0);
+}
+function imgDoItem(p, it){
+  if(it.v && p.variantes){
+    var v = p.variantes.find(function(x){ return x.nome === it.v; });
+    if(v && v.img) return v.img;
+  }
+  return p.imgs[0];
+}
+
+function cardHTML(p){
+  return '<div class="card" data-id="'+p.id+'">'
+  + '<span class="tag">'+p.off+'</span><span class="restam">Restam '+p.restam+'</span>'
+  + '<a href="#/p/'+p.id+'"><img src="'+p.imgs[0]+'" alt=""></a>'
+  + '<div class="corpo">'
+  + '<a class="nome" href="#/p/'+p.id+'">'+p.titulo+'</a>'
+  + '<div class="velho">'+p.velho+'</div>'
+  + '<div class="preco">'+p.preco+'</div>'
+  + '<div class="pix">'+p.pix+' no Pix</div>'
+  + '<div class="parc">'+p.parc+'</div>'
+  + '<div class="frete">Frete grátis</div>'
+  + '<div class="timer">&#9201; Termina em <b>00:00:00</b></div>'
+  + '<div class="vendo">'+p.vendo+' pessoas vendo agora</div>'
+  + '<a class="bt" href="#/p/'+p.id+'">Comprar</a>'
+  + '</div></div>';
+}
+
+function montarHome(){
+  $("#gridHome").innerHTML = P.map(cardHTML).join("");
+  document.querySelectorAll('.card').forEach(function(card){
+    var tEl = card.querySelector('.timer b');
+    var vEl = card.querySelector('.vendo');
+    var rEl = card.querySelector('.restam');
+    var fim = Date.now() + (2 + Math.random()*9) * 3600000;
+    (function tick(){
+      var d = fim - Date.now();
+      if(d <= 0){ fim = Date.now() + (2 + Math.random()*9)*3600000; d = fim - Date.now(); }
+      var h = Math.floor(d/3600000), m = Math.floor(d%3600000/60000), s = Math.floor(d%60000/1000);
+      tEl.textContent = [h,m,s].map(function(v){ return String(v).padStart(2,'0'); }).join(':');
+      setTimeout(tick, 1000);
+    })();
+    if(card.dataset.id !== 'p21'){
+      var n = parseInt(rEl.textContent.replace(/\D/g,''),10);
+      (function cair(){
+        setTimeout(function(){
+          if(n > 1){ n--; rEl.textContent = 'Restam ' + n; }
+          cair();
+        }, 45000 + Math.random()*50000);
+      })();
+    }
+    var v = parseInt(vEl.textContent,10) || 12;
+    (function osc(){
+      setTimeout(function(){
+        v += Math.floor(Math.random()*7) - 3;
+        if(v < 5) v = 5; if(v > 48) v = 48;
+        vEl.textContent = v + ' pessoas vendo agora';
+        osc();
+      }, 4000 + Math.random()*5000);
+    })();
+  });
+}
+
+function renderProduto(id){
+  var p = P.find(function(x){ return x.id === id; });
+  if(!p){ location.hash = '#/'; return; }
+  var mini = p.imgs.map(function(u,i){
+    return '<img data-full="'+u+'" src="'+u+'" class="'+(i===0?'on':'')+'" alt="">';
+  }).join('');
+  var rel = P.filter(function(x){ return x.id !== p.id; }).slice(0,4).map(function(x){
+    return '<a class="rel" href="#/p/'+x.id+'"><img src="'+x.imgs[0]+'" alt=""><div class="r-nome">'+x.titulo+'</div><div class="r-preco">'+x.preco+'</div></a>';
+  }).join('');
+  var revs = p.revs.map(function(r){
+    return '<div class="review"><div class="topo"><div class="avatar">'+r[0]+'</div><div><div class="nome">'+r[1]+'</div><div class="estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>'
+    + '<div class="data">'+r[2]+' <span class="verif">· '+(p.id === 'p21' ? 'Exemplo ilustrativo' : 'Compra verificada')+'</span></div><p>'+r[3]+'</p>'
+    + '<div class="util">&#128077; '+r[4]+' pessoas acharam útil</div></div>';
+  }).join('');
+  var qs = p.qs.map(function(q){
+    return '<div class="pergunta"><div class="p">'+q[0]+'</div><div class="r"><b>Resposta do vendedor:</b> '+q[1]+'</div></div>';
+  }).join('');
+  var specs = p.specs.map(function(s){ return '<li>'+s+'</li>'; }).join('');
+  var rep = '';
+  for(var i=1;i<=5;i++){ rep += '<i class="'+(i<=p.rep?'on':'')+'"></i>'; }
+  var cores = p.variantes
+    ? '<div><label class="qtd" for="cor">Cor</label><select id="cor">'
+      + p.variantes.map(function(v){ return '<option value="'+v.nome+'">'+v.nome+'</option>'; }).join('')
+      + '</select></div>'
+    : '';
+
+  $("#view-produto").innerHTML =
+  '<div class="trilha-topo"><a href="#/" data-own>Voltar ao topo</a><span>&#8250;</span>'
+  + p.cat.map(function(c){ return '<a href="'+MLS(c)+'">'+c+'</a><span>&#8250;</span>'; }).join('')
+  + '<span>'+p.id.toUpperCase()+'</span></div>'
+  + '<div class="wrap"><div class="produto"><div class="col-esq">'
+
+  + '<div class="galeria"><span class="tag-off">'+p.off+'</span>'
+  + '<div class="minis">'+mini+'</div>'
+  + '<div class="foto-principal"><img id="foto" src="'+p.imgs[0]+'" alt=""></div></div>'
+  + '</div>'
+  + '<aside class="compra">'
+  + '<div class="estado">Novo <span style="color:#ccc">|</span> <b>'+p.vendas+'</b></div>'
+  + '<h1 class="titulo">'+p.titulo+'</h1>'
+  + '<div class="nota-linha"><span class="estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</span> '+p.nota+' ('+p.aval+')</div>'
+  + '<div class="velho">'+p.velho+'</div>'
+  + '<div class="preco-l">'+p.preco+' <span class="desc">'+p.off+'</span></div>'
+  + '<div class="pix-l">'+p.pix+' no Pix</div>'
+  + '<div class="parc-l">'+p.parc+' sem juros <a href="'+ML+'/ajuda">Ver os meios de pagamento</a></div>'
+  + '<div class="frete-box"><b>Frete grátis</b>Chega amanhã se comprar agora</div>'
+  + '<div class="estoque" id="estoque" data-n="'+p.restam+'">Restam apenas '+p.restam+' unidades!</div>'
+  + '<div class="cron" id="cron">Oferta termina em 00:00:00</div>'
+  + cores
+  + '<div><label class="qtd" for="qtd">Quantidade</label><select id="qtd">'
+  + '<option value="1">1 unidade</option><option value="2">2 unidades</option><option value="3">3 unidades</option></select></div>'
+  + '<button class="btn btn-comprar" data-acao="comprar">Comprar agora</button>'
+  + '<button class="btn btn-carrinho" data-acao="carrinho">Adicionar ao carrinho</button>'
+  + '<div class="seguro"><span>&#128737;</span><div><b>Compra Garantida</b><br>Receba o produto que está esperando ou devolvemos o seu dinheiro.</div></div>'
+  + '<div class="vendedor"><strong>Vendido por '+p.vendedor+'</strong>'
+  + '<div class="lider">'+p.lider+'</div><div class="reputacao">'+rep+'</div>'
+  + '<div class="reputacao-txt">'+p.vendasTxt+' · '+p.pos+' de opiniões positivas</div></div>'
+  + '<div class="garantia"><b>Devolução grátis</b>Você tem 30 dias a partir do recebimento.'
+  + '<div style="margin-top:8px"><b>Garantia</b>12 meses de garantia do vendedor.</div>'
+  + '<div class="pagamentos"><span>Pix</span><span>Cartão</span><span>Boleto</span><span>Mercado Pago</span></div></div>'
+  + '</aside>'
+  + '<div class="col-esq">'
+
+  + '<section class="bloco desc"><h2>Sobre este item</h2>'+p.desc
+  + '<div class="extra" id="extra"><p><b>Especificações:</b></p><ul>'+specs+'</ul></div>'
+  + '<button class="ver-mais" data-alvo="extra">Ver mais</button></section>'
+
+  + '<section class="bloco"><h2>Opiniões do produto</h2><div class="resumo-nota">'
+  + '<div><div class="grande">'+p.nota+'</div><div class="estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>'
+  + '<div style="font-size:11px;color:#999">'+p.aval+' avaliações</div></div>'
+  + '<div class="barras">'
+  + '<div class="barra"><span>5</span><span class="t"><i style="width:92%"></i></span><span>92%</span></div>'
+  + '<div class="barra"><span>4</span><span class="t"><i style="width:6%"></i></span><span>6%</span></div>'
+  + '<div class="barra"><span>3</span><span class="t"><i style="width:1%"></i></span><span>1%</span></div>'
+  + '<div class="barra"><span>2</span><span class="t"><i style="width:1%"></i></span><span>1%</span></div>'
+  + '<div class="barra"><span>1</span><span class="t"><i style="width:0%"></i></span><span>0%</span></div>'
+  + '</div></div>'+revs+'</section>'
+
+  + '<section class="bloco"><h2>Perguntas e respostas</h2>'+qs+'</section>'
+
+  + '<section class="bloco"><h2>Quem viu este produto também comprou</h2>'
+  + '<div class="relacionados">'+rel+'</div></section>'
+
+  + '</div></div></div>';
+
+  var galeriaMinis = document.querySelector('.minis');
+  var fotoPrincipal = document.getElementById('foto');
+  function ligarMiniaturas(){
+    galeriaMinis.querySelectorAll('img').forEach(function(m){
+      m.onclick = function(){
+        galeriaMinis.querySelectorAll('img').forEach(function(x){ x.classList.remove('on'); });
+        m.classList.add('on');
+        fotoPrincipal.src = m.dataset.full;
+      };
+    });
+  }
+  ligarMiniaturas();
+  var selCor = document.getElementById('cor');
+  if(selCor){
+    selCor.onchange = function(){
+      var v = p.variantes.find(function(x){ return x.nome === selCor.value; });
+      if(v){
+        var listaImagens = (v.imgs && v.imgs.length) ? v.imgs : (v.img ? [v.img] : p.imgs);
+        galeriaMinis.innerHTML = listaImagens.map(function(u,i){
+          return '<img data-full="'+u+'" src="'+u+'" class="'+(i===0?'on':'')+'" alt="">';
+        }).join('');
+        fotoPrincipal.src = v.img || listaImagens[0] || '';
+        ligarMiniaturas();
+      }
+    };
+  }
+  document.querySelectorAll('.ver-mais').forEach(function(b){
+    b.onclick = function(){ document.getElementById(b.dataset.alvo).classList.add('aberto'); b.remove(); };
+  });
+  document.querySelectorAll('[data-acao]').forEach(function(b){
+    b.onclick = function(){
+      var q = Number(document.getElementById('qtd').value) || 1;
+      var corEl = document.getElementById('cor');
+      addCart(p.id, q, corEl ? corEl.value : '');
+      location.hash = b.dataset.acao === 'comprar' ? '#/checkout' : '#/carrinho';
+    };
+  });
+
+  var cron = document.getElementById('cron');
+  var fim = Date.now() + (2 + Math.random()*5) * 3600000;
+  (function t(){
+    var d = fim - Date.now(); if(d < 0) d = 0;
+    var h = Math.floor(d/3600000), m = Math.floor(d%3600000/60000), s = Math.floor(d%60000/1000);
+    cron.textContent = 'Oferta termina em ' + [h,m,s].map(function(v){ return String(v).padStart(2,'0'); }).join(':');
+    setTimeout(t, 1000);
+  })();
+  if(p.id !== 'p21'){
+    var est = document.getElementById('estoque'), n = parseInt(est.dataset.n,10);
+    (function c(){
+      setTimeout(function(){
+        if(n > 1){ n--; est.textContent = 'Restam apenas ' + n + ' unidades!'; }
+        c();
+      }, 60000 + Math.random()*60000);
+    })();
+  }
+
+  window.scrollTo(0,0);
+}
+
+function renderCarrinho(){
+  var c = getCart();
+  if(!c.length){
+    $("#view-carrinho").innerHTML = '<div class="cart-wrap"><div class="cart-vazio">'
+      + '<p style="font-size:16px;margin-bottom:6px">Seu carrinho está vazio</p>'
+      + '<p style="margin-bottom:16px">Adicione produtos para continuar.</p>'
+      + '<a class="bt" href="#/" data-own style="display:inline-block;padding:11px 26px">Ver ofertas</a></div></div>';
+    window.scrollTo(0,0); return;
+  }
+  var html = '<div class="cart-wrap"><h1 style="font-size:19px;margin-bottom:14px">Carrinho de compras</h1>';
+  c.forEach(function(it){
+    var p = P.find(x => x.id === it.id); if(!p) return;
+    html += '<div class="cart-item"><img src="'+imgDoItem(p, it)+'" alt="">'
+      + '<div><div class="ci-nome">'+p.titulo+'</div>'
+      + (it.v ? '<div style="font-size:11.5px;color:#666;margin-top:3px">Cor: '+it.v+'</div>' : '')
+      + '<div class="ci-preco">'+brl(num(p.preco)*it.q)+'</div>'
+      + '<div class="qtd-box"><button data-m="'+p.id+'" data-v="'+(it.v||'')+'">−</button><span>'+it.q+'</span><button data-p="'+p.id+'" data-v="'+(it.v||'')+'">+</button></div>'
+      + '<button class="remover" data-r="'+p.id+'" data-v="'+(it.v||'')+'">Remover</button></div>'
+      + '<div style="font-size:11px;color:#00a650;font-weight:700;text-align:right">Frete<br>grátis</div></div>';
+  });
+  var tot = totalCart();
+  html += '<div class="cart-total">'
+    + '<div class="lt"><span>Subtotal</span><span>'+brl(tot)+'</span></div>'
+    + '<div class="lt"><span>Frete</span><span style="color:#00a650;font-weight:700">Grátis</span></div>'
+    + '<div class="lt tt"><span>Total</span><span>'+brl(tot)+'</span></div>'
+    + '<div style="font-size:12px;color:#00a650;font-weight:700;margin:6px 0 12px">'+brl(tot*0.95)+' no Pix (5% OFF)</div>'
+    + '<button class="btn btn-comprar" id="irCk">Continuar a compra</button></div></div>';
+  $("#view-carrinho").innerHTML = html;
+
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = function(){
+    var c2 = getCart(), it = c2.find(x => x.id === b.dataset.m && (x.v||'') === b.dataset.v);
+    if(!it) return;
+    setQty(b.dataset.m, b.dataset.v, it.q - 1); renderCarrinho();
+  });
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = function(){
+    var c2 = getCart(), it = c2.find(x => x.id === b.dataset.p && (x.v||'') === b.dataset.v);
+    if(!it) return;
+    setQty(b.dataset.p, b.dataset.v, it.q + 1); renderCarrinho();
+  });
+  document.querySelectorAll('[data-r]').forEach(b => b.onclick = function(){
+    remCart(b.dataset.r, b.dataset.v); renderCarrinho();
+  });
+  document.getElementById('irCk').onclick = function(){ location.hash = '#/checkout'; };
+  window.scrollTo(0,0);
+}
+
+var CEP_OK = false;
+var CEP_CACHE = {};
+
+function renderCheckout(){
+  var c = getCart();
+  if(!c.length){ location.hash = '#/carrinho'; return; }
+  var tot = totalCart();
+  CEP_OK = false;
+  var linhas = c.map(function(it){
+    var p = P.find(x => x.id === it.id); if(!p) return '';
+    var nome = it.v ? p.titulo.slice(0,28) + ' ('+it.v+')' : p.titulo.slice(0,34);
+    return '<div class="rl"><span>'+it.q+'x '+nome+'...</span><span>'+brl(num(p.preco)*it.q)+'</span></div>';
+  }).join('');
+
+  $("#view-checkout").innerHTML =
+  '<div class="ck"><div class="ck-col">'
+  + '<div class="bloco"><h2 style="font-size:16px;margin-bottom:14px">Dados do comprador</h2>'
+  + '<div class="campo" id="c-nome"><label>Nome completo</label><input id="f-nome" autocomplete="name"><div class="msg">Informe seu nome completo</div></div>'
+  + '<div class="campo" id="c-email"><label>E-mail</label><input id="f-email" type="email" autocomplete="email"><div class="msg">Informe um e-mail válido</div></div>'
+  + '<div class="linha2"><div class="campo" id="c-cpf"><label>CPF</label><input id="f-cpf" inputmode="numeric" placeholder="000.000.000-00"><div class="msg">CPF inválido</div></div>'
+  + '<div class="campo" id="c-tel"><label>Celular</label><input id="f-tel" inputmode="numeric" placeholder="(00) 00000-0000"><div class="msg">Informe o celular</div></div></div>'
+  + '</div>'
+
+  + '<div class="bloco"><h2 style="font-size:16px;margin-bottom:14px">Endereço de entrega</h2>'
+  + '<div class="linha2"><div class="campo" id="c-cep"><label>CEP</label><input id="f-cep" inputmode="numeric" placeholder="00000-000" autocomplete="postal-code"><div class="cep-status" id="cep-status"></div><div class="msg">CEP inválido ou não encontrado</div></div>'
+  + '<div class="campo" id="c-num"><label>Número</label><input id="f-num" inputmode="numeric"><div class="msg">Informe o número</div></div></div>'
+  + '<div class="campo" id="c-end"><label>Endereço</label><input id="f-end"><div class="msg">Informe o endereço</div></div>'
+  + '<div class="campo" id="c-bai"><label>Bairro</label><input id="f-bai"><div class="msg">Informe o bairro</div></div>'
+  + '<div class="linha2"><div class="campo" id="c-cid"><label>Cidade</label><input id="f-cid"><div class="msg">Informe a cidade</div></div>'
+  + '<div class="campo"><label>UF</label><input id="f-uf" maxlength="2" style="text-transform:uppercase"></div></div>'
+  + '<div class="campo" style="margin-bottom:0"><label>Complemento (opcional)</label><input id="f-comp" placeholder="Apto, bloco, referência"></div>'
+  + '</div>'
+
+  + '<div class="bloco"><h2 style="font-size:16px;margin-bottom:12px">Forma de pagamento</h2>'
+  + '<div class="pgto on" data-pg="pix"><span class="ic">&#9889;</span><div><b>Pix</b><div style="font-size:11.5px;color:#00a650;font-weight:700">Aprovação imediata · 5% de desconto</div></div></div>'
+  + '<div class="pgto" data-pg="cartao"><span class="ic">&#128179;</span><div><b>Cartão de crédito</b><div style="font-size:11.5px;color:#666">Até 12x sem juros</div></div></div>'
+  + '<div class="pgto" data-pg="boleto"><span class="ic">&#128196;</span><div><b>Boleto bancário</b><div style="font-size:11.5px;color:#666">Vence em 1 dia útil</div></div></div>'
+  + '</div></div>'
+
+  + '<aside class="resumo"><h3>Resumo do pedido</h3>' + linhas
+  + '<div class="rl tt"><span>Total</span><span id="totTxt">'+brl(tot)+'</span></div>'
+  + '<div class="rpix" id="rpix">'+brl(tot*0.95)+' no Pix</div>'
+  + '<button class="btn btn-comprar" id="pagar" style="margin-top:14px">Finalizar compra</button>'
+  + '<div style="font-size:11px;color:#888;text-align:center;margin-top:10px">&#128274; Ambiente seguro</div>'
+  + '</aside></div>';
+
+  document.querySelectorAll('.pgto').forEach(function(el){
+    el.onclick = function(){
+      document.querySelectorAll('.pgto').forEach(x => x.classList.remove('on'));
+      el.classList.add('on');
+    };
+  });
+
+  document.getElementById('f-cpf').oninput = function(){
+    var v = this.value.replace(/\D/g,'').slice(0,11);
+    v = v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+    this.value = v;
+  };
+  document.getElementById('f-tel').oninput = function(){
+    var v = this.value.replace(/\D/g,'').slice(0,11);
+    v = v.replace(/(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2');
+    this.value = v;
+  };
+  document.getElementById('f-cep').oninput = function(){
+    var v = this.value.replace(/\D/g,'').slice(0,8);
+    if(v.length > 5) v = v.replace(/(\d{5})(\d)/,'$1-$2');
+    this.value = v;
+    var limpo = v.replace(/\D/g,'');
+    var st = document.getElementById('cep-status');
+    if(limpo.length === 8){ buscarCEP(limpo); }
+    else { CEP_OK = false; st.textContent = ''; st.className = 'cep-status'; document.getElementById('c-cep').classList.remove('err'); }
+  };
+  document.getElementById('pagar').onclick = pagar;
+  window.scrollTo(0,0);
+}
+
+function buscarCEP(cep){
+  var el = document.getElementById('c-cep');
+  var st = document.getElementById('cep-status');
+  var campos = ['end','bai','cid','uf'];
+
+  if(CEP_CACHE[cep]){ aplicarCEP(CEP_CACHE[cep]); return; }
+
+  el.classList.remove('err');
+  st.textContent = 'Buscando endereço...';
+  st.className = 'cep-status carregando';
+  campos.forEach(function(k){ document.getElementById('f-'+k).readOnly = true; });
+
+  fetch('https://viacep.com.br/ws/' + cep + '/json/')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d.erro) throw new Error('nao_encontrado');
+      CEP_CACHE[cep] = d;
+      aplicarCEP(d);
+    })
+    .catch(function(){
+      CEP_OK = false;
+      campos.forEach(function(k){ document.getElementById('f-'+k).readOnly = false; });
+      document.getElementById('f-end').value = '';
+      document.getElementById('f-bai').value = '';
+      document.getElementById('f-cid').value = '';
+      document.getElementById('f-uf').value = '';
+      el.classList.add('err');
+      st.textContent = 'CEP não encontrado. Preencha o endereço manualmente.';
+      st.className = 'cep-status erro';
+    });
+}
+
+function aplicarCEP(d){
+  document.getElementById('f-end').value = d.logradouro || '';
+  document.getElementById('f-bai').value = d.bairro || '';
+  document.getElementById('f-cid').value = d.localidade || '';
+  document.getElementById('f-uf').value = d.uf || '';
+  ['end','bai','cid','uf'].forEach(function(k){ document.getElementById('f-'+k).readOnly = false; });
+  CEP_OK = true;
+  document.getElementById('c-cep').classList.remove('err');
+  var st = document.getElementById('cep-status');
+  st.textContent = 'Endereço localizado';
+  st.className = 'cep-status ok';
+  document.getElementById('f-num').focus();
+}
+
+function marca(id, ok){
+  var el = document.getElementById('c-' + id);
+  if(ok) el.classList.remove('err'); else el.classList.add('err');
+  return ok;
+}
+
+function pagar(){
+  var v = function(id){ return document.getElementById('f-' + id).value.trim(); };
+  var ok = true;
+  ok = marca('nome', v('nome').split(' ').length >= 2 && v('nome').length >= 6) && ok;
+  ok = marca('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) && ok;
+  var cpf = v('cpf').replace(/\D/g,'');
+  ok = marca('cpf', cpf.length === 11) && ok;
+  ok = marca('tel', v('tel').replace(/\D/g,'').length >= 10) && ok;
+  ok = marca('cep', CEP_OK && v('cep').replace(/\D/g,'').length === 8) && ok;
+  ok = marca('num', v('num').length > 0) && ok;
+  ok = marca('end', v('end').length > 3) && ok;
+  ok = marca('bai', v('bai').length > 1) && ok;
+  ok = marca('cid', v('cid').length > 2) && ok;
+  if(!ok){ var primeiro = document.querySelector('.campo.err'); if(primeiro) primeiro.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+
+  var btn = document.getElementById('pagar');
+  btn.disabled = true; btn.textContent = 'Processando...';
+
+  var pedido = 'ML' + String(Date.now()).slice(-8) + String(Math.floor(Math.random()*90)+10);
+  var itens = getCart();
+  localStorage.setItem('ml_ultimo_pedido', pedido);
+  localStorage.setItem('ml_data_pedido', new Date().toISOString().slice(0,10));
+  localStorage.setItem('ml_dados', JSON.stringify({
+    nome: v('nome'), email: v('email'), cpf: cpf, tel: v('tel'),
+    cep: v('cep'), end: v('end'), num: v('num'), comp: v('comp'),
+    bai: v('bai'), cid: v('cid'), uf: v('uf')
+  }));
+
+  var corpo = {
+    items: itens.map(function(it){
+      var p = P.find(x => x.id === it.id);
+      var tit = it.v ? p.titulo + ' - Cor: ' + it.v : p.titulo;
+      return { title: tit, quantity: it.q, unit_price: num(p.preco), currency_id: 'BRL' };
+    }),
+    payer: {
+      name: v('nome').split(' ')[0],
+      surname: v('nome').split(' ').slice(1).join(' ') || 'Silva',
+      email: v('email'),
+      identification: { type: 'CPF', number: cpf }
+    },
+    back_urls: {
+      success: location.origin + location.pathname + '?ok=' + pedido,
+      pending: location.origin + location.pathname + '?ok=' + pedido,
+      failure: location.origin + location.pathname + '?ok=' + pedido
+    },
+    auto_return: 'approved',
+    external_reference: pedido,
+    statement_descriptor: 'MERCADOLIVRE',
+    payment_methods: { installments: 12 }
+  };
+  if(CFG.webhook && CFG.webhook.indexOf('SEUDOMINIO') === -1){
+    corpo.notification_url = CFG.webhook;
+  }
+
+  fetch('https://api.mercadopago.com/checkout/preferences', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + CFG.token
+    },
+    body: JSON.stringify(corpo)
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if(d.init_point){
+      localStorage.removeItem(LSC);
+      location.href = d.init_point;
+    } else {
+      throw new Error(d.message || 'erro');
+    }
+  })
+  .catch(function(e){
+    btn.disabled = false;
+    btn.textContent = 'Finalizar compra';
+    alert('Não foi possível iniciar o pagamento.\n\n' + (e.message || '') + '\n\nConfira o Access Token no bloco CFG.');
+  });
+}
+
+function renderSucesso(pedido){
+  if(!pedido) pedido = localStorage.getItem('ml_ultimo_pedido') || '';
+  if(!localStorage.getItem('ml_data_pedido')){
+    localStorage.setItem('ml_data_pedido', new Date().toISOString().slice(0,10));
+  }
+  $("#view-sucesso").innerHTML =
+  '<div class="succ"><div class="ico">&#10003;</div>'
+  + '<h1>Pagamento aprovado!</h1>'
+  + '<p>Recebemos seu pagamento e o pedido já foi enviado para separação. Você vai receber as atualizações por e-mail.</p>'
+  + '<div class="box"><div><span>Número do pedido</span><b class="code">'+pedido+'</b></div>'
+  + '<div><span>Previsão de entrega</span><b>'+new Date(Date.now()+2*86400000).toLocaleDateString('pt-BR')+'</b></div>'
+  + '<div><span>Situação</span><b style="color:#00a650">Em preparação</b></div></div>'
+  + '<a class="btn btn-comprar" href="#/rastreio?pedido='+pedido+'">Acompanhar pedido</a>'
+  + '<a href="#/" data-own style="display:block;margin-top:14px;font-size:13px;color:#3483fa">Voltar às ofertas</a></div>';
+  window.scrollTo(0,0);
+}
+
+const STAGES = [
+ {t:"Pedido confirmado",d:"Recebemos seu pedido e o pagamento foi aprovado. Estamos aguardando a liberação do vendedor.",p:5},
+ {t:"Preparando envio",d:"O vendedor está separando e embalando os itens no centro de distribuição.",p:12},
+ {t:"Objeto coletado",d:"A transportadora coletou o pacote no centro de distribuição de origem.",p:22},
+ {t:"Em trânsito para o CD regional",d:"O objeto foi despachado e segue para o centro de distribuição da sua região.",p:32},
+ {t:"Atraso operacional",d:"Alta demanda na triagem: o objeto está na fila do CD regional e a movimentação pode levar mais tempo que o habitual.",p:40},
+ {t:"Em trânsito para a unidade local",d:"O objeto saiu do CD regional em direção à unidade de distribuição responsável pelo seu CEP.",p:50},
+ {t:"Retido em fiscalização",d:"O objeto passou por conferência da fiscalização estadual e aguarda liberação. Não é necessária nenhuma ação sua.",p:58},
+ {t:"Triagem na unidade local",d:"O objeto chegou à unidade de distribuição. A rota do seu endereço sofreu alteração e o objeto foi reordenado na fila de entregas.",p:66},
+ {t:"Restrição de acesso à rota",d:"A equipe de entrega não conseguiu concluir a rota por bloqueio de acesso no perímetro do seu endereço. O objeto retornou ao CD.",p:74},
+ {t:"Nova rota agendada",d:"O objeto foi reinserido na programação de rotas e será encaminhado novamente ao endereço de destino.",p:80},
+ {t:"Tentativa de entrega frustrada",d:"O entregador esteve no endereço durante a janela de entrega e não localizou o destinatário. O objeto retornou à unidade.",p:85},
+ {t:"Objeto em trânsito",d:"O objeto foi reprocessado e encaminhado para a unidade local. Aguardando redistribuição para nova tentativa.",p:88}
+];
+const CARR = ["Mercado Envios","MELI Logística","Envios Express BR","Loggi Logística","Total Express"];
+const CDS = ["São Paulo/SP","Guarulhos/SP","Osasco/SP","Barueri/SP","Cajamar/SP","Santo André/SP"];
+
+const hsh = function(s){ var x = 2166136261; for(var i=0;i<s.length;i++){ x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; };
+const rng = function(a){ return function(){ a |= 0; a = a + 0x6d2b79f5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+function renderRastreio(pedido){
+  if(!pedido) pedido = localStorage.getItem('ml_ultimo_pedido') || 'ML0000000000';
+  var ini = localStorage.getItem('ml_data_pedido') || new Date().toISOString().slice(0,10);
+  var base = new Date(ini + 'T09:00:00');
+  var R = rng(hsh(pedido));
+  var dias = Math.max(0, Math.floor((Date.now() - base) / 86400000));
+  var idx = Math.min(Math.floor(dias / 4), STAGES.length - 1);
+  var frac = Math.min((dias % 4) / 4, 1);
+
+  var prev = idx === 0 ? 0 : STAGES[idx-1].p;
+  var pct = Math.round(prev + (STAGES[idx].p - prev) * frac);
+  var agora = new Date();
+
+  var tl = '';
+  for(var i = idx; i >= 0; i--){
+    var d = new Date(base.getTime() + i * 4 * 86400000);
+    var hr = 8 + Math.floor(R()*11), mn = Math.floor(R()*60);
+    tl += '<li' + (i === idx ? ' class="on"' : '') + '><div class="t">' + STAGES[i].t + '</div>'
+      + '<div class="m">' + d.toLocaleDateString('pt-BR') + ' às '
+      + String(hr).padStart(2,'0') + ':' + String(mn).padStart(2,'0')
+      + ' — ' + CDS[hsh(pedido + i) % CDS.length] + '</div></li>';
+  }
+
+  $("#view-rastreio").innerHTML =
+  '<div class="rt"><div class="trilha-topo"><a href="#/" data-own>Início</a><span>&#8250;</span><span>Meus pedidos</span><span>&#8250;</span><span>Rastreamento</span></div>'
+  + '<div style="height:12px"></div>'
+  + '<div class="card2"><div class="ct2">Em andamento</div>'
+  + '<div class="cs2">Acompanhe abaixo as movimentações do seu envio.</div>'
+  + '<div class="kv"><span>Pedido</span><span class="code">' + pedido + '</span></div>'
+  + '<div class="kv"><span>Transportadora</span><span>' + CARR[hsh(pedido) % CARR.length] + '</span></div>'
+  + '<div class="kv"><span>Código de rastreio</span><span class="code">BR' + String(hsh(pedido + 'x')).padStart(9,'0') + 'BR</span></div>'
+  + '<div class="kv"><span>Última atualização</span><span>' + agora.toLocaleDateString('pt-BR') + ' às '
+  + agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) + '</span></div>'
+  + '<div class="bar2"><i style="width:' + Math.min(pct,90) + '%"></i></div>'
+  + '<div class="pv">Previsão de entrega: ' + new Date(Date.now() + 2*86400000).toLocaleDateString('pt-BR') + '</div></div>'
+  + '<div class="stage"><h2>' + STAGES[idx].t + '</h2><p>' + STAGES[idx].d + '</p></div>'
+  + '<ol>' + tl + '</ol></div>';
+
+  window.scrollTo(0,0);
+}
+
+function router(){
+  var h = location.hash || '#/';
+  var partes = h.split('?');
+  var rota = partes[0];
+  var qs = new URLSearchParams(partes[1] || '');
+
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });
+
+  if(rota.indexOf('#/p/') === 0){
+    $("#view-produto").classList.add('on');
+    renderProduto(rota.replace('#/p/',''));
+  } else if(rota === '#/carrinho'){
+    $("#view-carrinho").classList.add('on');
+    renderCarrinho();
+  } else if(rota === '#/checkout'){
+    $("#view-checkout").classList.add('on');
+    renderCheckout();
+  } else if(rota === '#/sucesso'){
+    $("#view-sucesso").classList.add('on');
+    renderSucesso(qs.get('pedido'));
+  } else if(rota === '#/rastreio'){
+    $("#view-rastreio").classList.add('on');
+    renderRastreio(qs.get('pedido'));
+  } else {
+    $("#view-home").classList.add('on');
+    window.scrollTo(0,0);
+  }
+}
+
+/* ============ BUSCA -> MERCADO LIVRE ============ */
+document.getElementById('formBusca').addEventListener('submit', function(e){
+  e.preventDefault();
+  var t = document.getElementById('q').value.trim();
+  if(!t){ document.getElementById('q').focus(); return; }
+  location.href = MLB + '/' + (slug(t) || encodeURIComponent(t));
+});
+
+/* ============ PEGA-RESTO: href="#"/"#/" vai para o ML, exceto data-own ============ */
+document.addEventListener('click', function(e){
+  if(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  var a = e.target.closest('a');
+  if(!a) return;
+  var h = a.getAttribute('href');
+  if(h === null) return;
+  var v = h.trim();
+
+  if(a.hasAttribute('data-own')){
+    if(v === '#/' && (location.hash === '' || location.hash === '#/')){
+      e.preventDefault();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    return;
+  }
+
+  if(v === '' || v === '#' || v === '#/'){
+    e.preventDefault();
+    location.href = ML + '/';
+  }
+}, true);
+
+(function(){
+  var trilha = document.getElementById('trilha'), dots = document.getElementById('dots').children, i = 0;
+  function go(n){
+    i = (n + 3) % 3;
+    trilha.style.transform = 'translateX(-' + (i*100) + '%)';
+    for(var k=0;k<3;k++) dots[k].className = k === i ? 'on' : '';
+  }
+  for(var k=0;k<3;k++) dots[k].onclick = function(){ go(k); };
+  setInterval(function(){ go(i+1); }, 5200);
+})();
+
+montarHome();
+pintarBadge();
+
+(function(){
+  var q = new URLSearchParams(location.search);
+  var ok = q.get('ok');
+  if(ok){
+    localStorage.setItem('ml_ultimo_pedido', ok);
+    history.replaceState(null, '', location.pathname + '#/sucesso?pedido=' + ok);
+  }
+  router();
+})();
+
+window.addEventListener('hashchange', router);
+</script>
+</body>
+</html>
